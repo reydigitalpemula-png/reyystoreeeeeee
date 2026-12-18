@@ -2317,8 +2317,27 @@
 
     const OWNER_CONFIG = {
       username: 'iReyyown',
-      initialPass: 'Reyygntng'
+      // Hash SHA-256 dari password owner (format: 'reyy_salt_v1:' + password). Password asli tidak ditulis di kode.
+      passHash: 'e83b1302a9fe552c51d18ebc387fcc685972808bd45fb0fcf2f018928537b439'
     };
+
+    // Pastikan akun owner lokal selalu ada (owner tidak disimpan di Supabase)
+    function ensureOwnerUser(db) {
+      if (!Array.isArray(db.users)) db.users = [];
+      const ownerName = OWNER_CONFIG.username.toLowerCase();
+      let owner = db.users.find((u) => !u.authId && (u.role === 'owner' || String(u.username || '').toLowerCase() === ownerName));
+      if (!owner) {
+        owner = { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: '', avatar: '', pin: '', themeMode: 'default', passwordHash: OWNER_CONFIG.passHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() };
+        db.users.unshift(owner);
+      }
+      owner.id = 1;
+      owner.username = OWNER_CONFIG.username;
+      owner.passwordHash = OWNER_CONFIG.passHash;
+      owner.passwordPlain = '';
+      owner.role = 'owner';
+      owner.status = 'active';
+      return owner;
+    }
 
     const EYE_OPEN_SVG = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const EYE_OFF_SVG = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.85 21.85 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
@@ -2378,8 +2397,7 @@
     function createDefaultDB(ownerHash, userHash) {
       return {
         users: [
-          { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: OWNER_CONFIG.initialPass, avatar: '', pin: '', themeMode: 'default', passwordHash: ownerHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() },
-          { id: 2, username: 'pembeli_demo', displayName: 'Pembeli Demo', passwordPlain: 'user123', avatar: '', pin: '', themeMode: 'default', passwordHash: userHash, role: 'user', status: 'active', createdAt: new Date().toISOString() }
+          { id: 1, username: OWNER_CONFIG.username, displayName: 'iReyy', passwordPlain: '', avatar: '', pin: '', themeMode: 'default', passwordHash: ownerHash, role: 'owner', status: 'active', createdAt: new Date().toISOString() }
         ],
         products: [
           {
@@ -2455,7 +2473,7 @@
       } catch (_) {
         db = null;
       }
-      const ownerHash = await hashPassword(OWNER_CONFIG.initialPass);
+      const ownerHash = OWNER_CONFIG.passHash;
 
       if (!db || typeof db !== 'object' || !Array.isArray(db.users)) {
         const userHash = await hashPassword('user123');
@@ -2506,11 +2524,11 @@
             id: uid
           };
 
-          if (base.role === 'owner' || uid === 1) {
+          if (!base.authId && (base.role === 'owner' || uid === 1)) {
             return {
               ...base,
               username: OWNER_CONFIG.username,
-              passwordPlain: OWNER_CONFIG.initialPass,
+              passwordPlain: '',
               passwordHash: ownerHash,
               role: 'owner',
               status: 'active'
@@ -2518,6 +2536,7 @@
           }
           return base;
         });
+        ensureOwnerUser(db);
         saveDB(db);
       }
       return db;
@@ -3082,11 +3101,14 @@
       const { data, error } = await supabaseClient.from('profiles').select('id, username, role, status, created_at, display_name').order('created_at', { ascending: true });
       if (error) { console.error('Gagal memuat profil:', error); return false; }
       const db = getDB();
-      db.users = (data || []).map((u, index) => ({
-        id: index + 1, authId: u.id, username: u.username, displayName: u.display_name || u.username,
+      const ownerLocal = ensureOwnerUser(db);
+      const cloudUsers = (data || []).filter((u) => String(u.username || '').toLowerCase() !== OWNER_CONFIG.username.toLowerCase());
+      db.users = cloudUsers.map((u, index) => ({
+        id: index + 2, authId: u.id, username: u.username, displayName: u.display_name || u.username,
         role: u.role || 'user', status: u.status || 'active', createdAt: u.created_at,
         avatar: '', pin: '', themeMode: 'default', passwordHash: '', passwordPlain: ''
       }));
+      db.users.unshift(ownerLocal);
       saveDB(db);
       return true;
     }
@@ -3107,10 +3129,33 @@
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!(await requireCloudConfig())) return;
-      setLoading(true);
       const username = document.getElementById('login-username').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
+
+      // Owner: cocokkan hash lokal, langsung masuk tanpa Supabase dan tanpa didaftarkan
+      if (username === OWNER_CONFIG.username.toLowerCase()) {
+        setLoading(true);
+        const typedHash = await hashPassword(password);
+        if (typedHash !== OWNER_CONFIG.passHash) { setLoading(false); showToast('Login gagal. Periksa username dan password.', 'error'); return; }
+        const db = getDB();
+        const owner = ensureOwnerUser(db);
+        saveDB(db);
+        // Coba login Supabase di latar belakang (opsional, agar owner bisa kelola user online). Gagal pun tidak masalah.
+        if (supabaseClient) {
+          try {
+            const r = await supabaseClient.auth.signInWithPassword({ email: usernameAuthEmail(username), password });
+            if (!r.error) await loadCloudUsers();
+          } catch (_) {}
+        }
+        setLoading(false);
+        setSession(owner); applySavedThemeMode(false);
+        showToast(`Login berhasil! Selamat datang, ${owner.username}.`, 'success');
+        showUserTab('beranda'); goPage('page-user');
+        return;
+      }
+
+      if (!(await requireCloudConfig())) return;
+      setLoading(true);
       if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) { setLoading(false); showToast('Format username tidak valid.', 'error'); return; }
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email: usernameAuthEmail(username), password });
       if (error) { setLoading(false); showToast('Login gagal. Periksa username dan password.', 'error'); return; }
@@ -3133,6 +3178,7 @@
       const password = document.getElementById('reg-password').value;
       const confirm = document.getElementById('reg-confirm').value;
       if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) { showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error'); return; }
+      if (username === OWNER_CONFIG.username.toLowerCase()) { showToast('Username ini tidak tersedia.', 'error'); return; }
       if (password.length < 8) { showToast('Password minimal 8 karakter.', 'error'); return; }
       if (password !== confirm) { showToast('Password dan konfirmasi password tidak sama!', 'error'); return; }
       setLoading(true);
@@ -3141,7 +3187,15 @@
         options: { data: { username, display_name: username } }
       });
       setLoading(false);
-      if (error) { showToast(error.message || 'Pendaftaran gagal. Username mungkin sudah digunakan.', 'error'); return; }
+      if (error) {
+        const m = String(error.message || '');
+        let msg = 'Pendaftaran gagal. Coba lagi.';
+        if (/already|registered/i.test(m)) msg = 'Username sudah digunakan.';
+        else if (/fetch|network/i.test(m)) msg = 'Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.';
+        else if (/database error/i.test(m)) msg = 'Server gagal menyimpan akun. Hubungi admin.';
+        else if (m) msg = m;
+        showToast(msg, 'error'); return;
+      }
       e.target.reset();
       if (!data.session) {
         showToast('Akun dibuat. Jika verifikasi email masih aktif, matikan Confirm email di pengaturan Supabase.', 'success');
