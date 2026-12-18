@@ -173,7 +173,8 @@
       width: 100%;
       margin: 0 auto;
       padding: 18px;
-      overflow-x: hidden;
+      /* clip mencegah area halaman memotong perilaku sticky katalog */
+      overflow-x: clip;
     }
 
     #page-user {
@@ -374,9 +375,14 @@
     }
 
     .catalog-filter-bar {
-      position: relative;
-      z-index: 1600;
+      /* Filter tetap menempel di bawah header; kartu produk bergerak di bawahnya. */
+      position: sticky;
+      top: 90px;
+      z-index: 1800;
       padding: 16px;
+      background: linear-gradient(155deg, rgba(18, 42, 78, 0.97), rgba(7, 18, 37, 0.98));
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       margin-bottom: 18px;
       display: flex;
       gap: 12px;
@@ -462,8 +468,9 @@
     .catalog-reset-btn:active { transform: scale(0.98); }
     @media (max-width: 640px) {
       .catalog-filter-bar {
-        position: relative;
-        z-index: 1700;
+        position: sticky;
+        top: 78px;
+        z-index: 1800;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
@@ -1715,7 +1722,7 @@
           <div class="field">
             <label>Password</label>
             <div class="password-box">
-              <input class="input" type="password" id="reg-password" required placeholder="Minimal 6 karakter" />
+              <input class="input" type="password" id="reg-password" required placeholder="Minimal 8 karakter" />
               <button type="button" class="eye-btn" aria-label="Toggle Password" onclick="toggleEye('reg-password', this)"></button>
             </div>
           </div>
@@ -2125,7 +2132,7 @@
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>ID User</th><th>Username</th><th>Role</th><th>Tanggal Bergabung</th><th>Password</th><th>Status</th><th>Aksi</th></tr>
+                    <tr><th>ID User</th><th>Username</th><th>Role</th><th>Tanggal Bergabung</th><th>Status</th><th>Aksi</th></tr>
                   </thead>
                   <tbody id="admin-users-tbody"></tbody>
                 </table>
@@ -2293,7 +2300,14 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // Isi setelah membuat project Supabase. URL dan anon key boleh ada di frontend; JANGAN pernah masukkan service_role key.
+    const SUPABASE_URL = "https://gbhtlxfusmzntqgtutmh.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_NI9ZlxJENFFvJ2EPmSGzvA_Oirvp44B";
+    const supabaseReady = /^https:\/\/.+/.test(SUPABASE_URL) && !SUPABASE_URL.includes("PASTE_") && !!SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_");
+    const supabaseClient = supabaseReady && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
     const DB_KEY = 'reyy_produk_db_v1';
     const SESSION_KEY = 'reyy_produk_session_v1';
     const THEME_PREF_KEY = 'reyy_produk_theme_mode_v1';
@@ -2552,7 +2566,7 @@
     }
 
     function setSession(user) {
-      const payload = JSON.stringify({ userId: Number(user.id), role: user.role, savedAt: Date.now() });
+      const payload = JSON.stringify({ userId: user.authId || user.id, role: user.role, savedAt: Date.now() });
       try { localStorage.setItem(SESSION_KEY, payload); } catch (_) {}
       try { sessionStorage.setItem(SESSION_KEY, payload); } catch (_) {}
     }
@@ -2566,7 +2580,9 @@
       const sess = getSession();
       if (!sess) return null;
       const db = getDB();
-      return (db.users || []).find((u) => Number(u.id) === Number(sess.userId) && u.status === 'active') || null;
+      return (db.users || []).find((u) => (u.authId && String(u.authId) === String(sess.userId)) || (!u.authId && Number(u.id) === Number(sess.userId)))?.status === 'active'
+        ? (db.users || []).find((u) => (u.authId && String(u.authId) === String(sess.userId)) || (!u.authId && Number(u.id) === Number(sess.userId)))
+        : null;
     }
 
     function isStaffRole(user) {
@@ -3059,99 +3075,85 @@
       }
     });
 
+    async function loadCloudUsers() {
+      if (!supabaseClient) return false;
+      const { data: authData } = await supabaseClient.auth.getUser();
+      if (!authData?.user) return false;
+      const { data, error } = await supabaseClient.from('profiles').select('id, username, role, status, created_at, display_name').order('created_at', { ascending: true });
+      if (error) { console.error('Gagal memuat profil:', error); return false; }
+      const db = getDB();
+      db.users = (data || []).map((u, index) => ({
+        id: index + 1, authId: u.id, username: u.username, displayName: u.display_name || u.username,
+        role: u.role || 'user', status: u.status || 'active', createdAt: u.created_at,
+        avatar: '', pin: '', themeMode: 'default', passwordHash: '', passwordPlain: ''
+      }));
+      saveDB(db);
+      return true;
+    }
+
+    async function requireCloudConfig() {
+      if (!supabaseClient) {
+        showToast('Database online belum dikonfigurasi. Isi Project URL dan Anon Key Supabase terlebih dahulu.', 'error');
+        return false;
+      }
+      return true;
+    }
+
+    // Username-only login: Supabase Auth tetap memakai alamat internal sintetis.
+    // Alamat ini bukan email sungguhan dan tidak perlu dimiliki/dilihat pengguna.
+    function usernameAuthEmail(username) {
+      return `${String(username || '').trim().toLowerCase()}@login.reyy.invalid`;
+    }
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!(await requireCloudConfig())) return;
       setLoading(true);
-      const username = document.getElementById('login-username').value.trim();
+      const username = document.getElementById('login-username').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
-      const db = getDB();
-      const hash = await hashPassword(password);
-      const user = (db.users || []).find((u) => String(u.username || '').toLowerCase() === username.toLowerCase());
+      if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) { setLoading(false); showToast('Format username tidak valid.', 'error'); return; }
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email: usernameAuthEmail(username), password });
+      if (error) { setLoading(false); showToast('Login gagal. Periksa username dan password.', 'error'); return; }
+      const { data: profile, error: profileError } = await supabaseClient.from('profiles').select('id, username, role, status, created_at, display_name').eq('id', data.user.id).single();
+      if (profileError || !profile) { await supabaseClient.auth.signOut(); setLoading(false); showToast('Profil akun tidak ditemukan. Hubungi admin.', 'error'); return; }
+      if (profile.status !== 'active') { await supabaseClient.auth.signOut(); setLoading(false); showToast('Akun Anda sedang dinonaktifkan oleh Admin.', 'error'); return; }
+      await loadCloudUsers();
+      const user = getDB().users.find(u => u.authId === profile.id);
+      if (!user) { await supabaseClient.auth.signOut(); setLoading(false); showToast('Data pengguna belum berhasil dimuat.', 'error'); return; }
       setLoading(false);
-
-      if (!user || user.passwordHash !== hash) {
-        showToast('Username atau password salah!', 'error');
-        return;
-      }
-      if (user.status !== 'active') {
-        showToast('Akun Anda sedang dinonaktifkan oleh Admin.', 'error');
-        return;
-      }
-
-      if (!user.passwordPlain) {
-        user.passwordPlain = password;
-        saveDB(db);
-      }
-
-      setSession(user);
-      applySavedThemeMode(false);
+      setSession(user); applySavedThemeMode(false);
       showToast(`Login berhasil! Selamat datang, ${user.username}.`, 'success');
-      showUserTab('beranda');
-      goPage('page-user');
+      showUserTab('beranda'); goPage('page-user');
     });
 
     document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const username = document.getElementById('reg-username').value.trim();
+      if (!(await requireCloudConfig())) return;
+      const username = document.getElementById('reg-username').value.trim().toLowerCase();
       const password = document.getElementById('reg-password').value;
       const confirm = document.getElementById('reg-confirm').value;
-
-      if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) {
-        showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error');
-        return;
-      }
-      if (password.length < 6) {
-        showToast('Password minimal 6 karakter.', 'error');
-        return;
-      }
-      if (password !== confirm) {
-        showToast('Password dan konfirmasi password tidak sama!', 'error');
-        return;
-      }
-
-      const db = getDB();
-      if (!Array.isArray(db.users)) db.users = [];
-      if (db.users.some((u) => String(u.username || '').toLowerCase() === username.toLowerCase())) {
-        showToast('Username sudah digunakan pengguna lain!', 'error');
-        return;
-      }
-
+      if (!/^[a-zA-Z0-9_.-]{3,25}$/.test(username)) { showToast('Username 3-25 karakter (huruf, angka, _, ., -).', 'error'); return; }
+      if (password.length < 8) { showToast('Password minimal 8 karakter.', 'error'); return; }
+      if (password !== confirm) { showToast('Password dan konfirmasi password tidak sama!', 'error'); return; }
       setLoading(true);
-      const passwordHash = await hashPassword(password);
-      const nextId = db.users.reduce((max, u) => {
-        const n = Number(u?.id);
-        return Number.isFinite(n) && n > max ? n : max;
-      }, 0) + 1;
-
-      const savedTheme = localStorage.getItem(THEME_PREF_KEY) === 'dark' ? 'dark' : 'default';
-      db.users.push({
-        id: nextId,
-        username,
-        displayName: username,
-        passwordPlain: password,
-        avatar: '',
-        pin: '',
-        themeMode: savedTheme,
-        passwordHash,
-        role: 'user',
-        status: 'active',
-        lastSeenAnnouncementAt: Date.now(),
-        createdAt: new Date().toISOString()
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: usernameAuthEmail(username), password,
+        options: { data: { username, display_name: username } }
       });
-
-      const saved = saveDB(db);
       setLoading(false);
-      if (!saved) return;
-
-      renderAdminUsers();
-      refreshAdminAll();
-
+      if (error) { showToast(error.message || 'Pendaftaran gagal. Username mungkin sudah digunakan.', 'error'); return; }
       e.target.reset();
-      showToast('Pendaftaran berhasil! Akun sudah masuk ke database pengguna.', 'success');
+      if (!data.session) {
+        showToast('Akun dibuat. Jika verifikasi email masih aktif, matikan Confirm email di pengaturan Supabase.', 'success');
+      } else {
+        await loadCloudUsers();
+        showToast('Pendaftaran berhasil. Akun tersimpan online tanpa email pengguna.', 'success');
+      }
       goPage('page-login');
     });
 
     function logout() {
+      if (supabaseClient) supabaseClient.auth.signOut().catch(console.error);
       hideSpotify();
       if (typeof stopYouTube === 'function') stopYouTube();
       clearSession();
@@ -4376,7 +4378,7 @@
       document.getElementById('account-modal').classList.add('show');
     }
 
-    function saveAssignedUserRole(targetUserId) {
+    async function saveAssignedUserRole(targetUserId) {
       const actor = getActiveAuthenticatedUser();
       if (!isOwnerRole(actor)) {
         showToast('Hanya Owner yang dapat mengubah role pengguna.', 'error');
@@ -4390,6 +4392,10 @@
       const idx = db.users.findIndex((u) => Number(u.id) === Number(targetUserId));
       if (idx < 0 || db.users[idx].role === 'owner') return;
 
+      if (supabaseClient && db.users[idx].authId) {
+        const { error } = await supabaseClient.from('profiles').update({ role: chosenRole }).eq('id', db.users[idx].authId);
+        if (error) { showToast('Gagal memperbarui role di database online.', 'error'); return; }
+      }
       db.users[idx].role = chosenRole;
       saveDB(db);
       closeAccountModal();
@@ -4409,7 +4415,8 @@
       renderAdminUsers();
     }
 
-    function renderAdminUsers() {
+    async function renderAdminUsers() {
+      if (supabaseClient) await loadCloudUsers();
       const tbody = document.getElementById('admin-users-tbody');
       if (!tbody) return;
       const actor = getActiveAuthenticatedUser();
@@ -4441,23 +4448,24 @@
             <td translate="no"><b>${escapeHTML(u.username || '-')}</b></td>
             <td translate="no">${escapeHTML(u.role || 'user')}</td>
             <td translate="no">${escapeHTML(joinDate)}</td>
-            <td translate="no">${pwCell(u, actorIsOwner)}</td>
             <td><span class="badge ${u.status === 'active' ? '' : 'badge-out'}" translate="no">${escapeHTML(u.status || 'active')}</span></td>
             <td>${actionCell}</td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="7" style="color:var(--muted);">Belum ada data pengguna.</td></tr>';
+      }).join('') || '<tr><td colspan="6" style="color:var(--muted);">Belum ada data pengguna.</td></tr>';
     }
 
-    function toggleUserStatus(userId) {
+    async function toggleUserStatus(userId) {
       if (!isStaffRole(getActiveAuthenticatedUser())) return;
       const db = getDB();
-      db.users = (db.users || []).map((u) => {
-        if (Number(u.id) === Number(userId) && u.role !== 'owner') {
-          return { ...u, status: u.status === 'active' ? 'suspended' : 'active' };
-        }
-        return u;
-      });
+      const target = (db.users || []).find((u) => Number(u.id) === Number(userId));
+      if (!target || target.role === 'owner') return;
+      const nextStatus = target.status === 'active' ? 'suspended' : 'active';
+      if (supabaseClient && target.authId) {
+        const { error } = await supabaseClient.from('profiles').update({ status: nextStatus }).eq('id', target.authId);
+        if (error) { showToast('Gagal memperbarui status di database online.', 'error'); return; }
+      }
+      db.users = (db.users || []).map((u) => Number(u.id) === Number(userId) ? { ...u, status: nextStatus } : u);
       saveDB(db);
       showToast('Status pengguna diperbarui.', 'success');
       renderAdminUsers();
@@ -5192,6 +5200,10 @@
       setInterval(refreshAllGreetings, 30000);
 
       await initDatabase();
+      if (supabaseClient) {
+        const { data: cloudSession } = await supabaseClient.auth.getSession();
+        if (cloudSession?.session) await loadCloudUsers();
+      }
       applySavedThemeMode(false);
       applySettings();
       activePlaylist = getDB().tracks || [];
