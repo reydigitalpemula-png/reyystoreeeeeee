@@ -1759,7 +1759,7 @@ function openNotices(){
 }
 function openPoints(){
   const who=normName(localStorage.getItem('reyyMemberName')||'');
-  open(`<h3>🏆 Poin member</h3><p class="mu">Masukkan nama yang digunakan saat transaksi untuk melihat poin lokal perangkat ini.</p><input id="pointName" class="w" placeholder="Nama pelanggan" value="${esc(who)}"><button id="pointGo" style="margin-top:10px">Lihat poin</button><div id="pointResult"></div><p class="tg mu">Poin diberikan Owner saat pesanan berstatus Selesai. Pada versi HTML statis, saldo poin mengikuti data yang tersimpan/sinkron di perangkat ini.</p>`);
+  open(`<h3>🏆 Poin member</h3><p class="mu">Masukkan nama yang digunakan saat transaksi untuk melihat poin lokal perangkat ini.</p><input id="pointName" class="w" placeholder="Nama pelanggan" value="${esc(who)}"><button id="pointGo" style="margin-top:10px">Lihat poin</button><div id="pointResult"></div><p class="tg mu">Kumpulkan poin dari setiap pesanan yang berstatus Selesai. Poin otomatis tercatat sesuai nama transaksi dan bisa dicek kapan saja untuk reward atau promo spesial member.</p>`);
   const showPts=raw=>{
     const n=normName(raw);
     try{localStorage.setItem('reyyMemberName',n)}catch{}
