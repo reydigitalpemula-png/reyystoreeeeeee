@@ -1,4 +1,9 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reyy Store | Digital Store</title>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reyy Store | Digital Store</title>
 <style>
 :root{--ink:#0b1020;--lg:#3de0d0;--or:#a78bfa;--fo:#e8f6ff;--co:#ff8fa3;--g:rgba(255,255,255,.09);--gb:rgba(255,255,255,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--fo);min-height:100vh;overflow-x:hidden;padding-bottom:110px;background:radial-gradient(60vmax 60vmax at 10% 0,#3de0d044,transparent 60%),radial-gradient(50vmax 50vmax at 95% 20%,#a78bfa55,transparent 60%),radial-gradient(40vmax 40vmax at 40% 100%,#ff8fa333,transparent 60%),var(--ink);background-attachment:fixed}
@@ -86,14 +91,13 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;bord
   #pl #favListOpen{width:34px;height:34px}
   #musicModal.modal{padding:10px}
   #musicModal .music-card{max-height:88dvh;border-radius:22px}
-  #musicResults{max-height:38dvh}
+  #musicResults{max-height:38vh}
 }
 @media(max-width:370px){
   #pl .player-controls{grid-template-columns:34px 34px 34px minmax(35px,1fr) 32px;gap:4px}
   #pl .player-controls button{width:32px;height:32px}
   #pl .vol{width:48px!important}
 }
-
 
 /* Backup & restore controls: consistent glass bubble styling */
 .backup-panel{padding:16px;margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -104,7 +108,6 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;bord
 .music-footer{display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
 .music-footer button{min-width:112px;border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(61,224,208,.12),rgba(167,139,250,.17));border-color:#ffffff38;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(max-width:520px){.backup-panel{align-items:stretch}.backup-action{flex:1}.music-footer button{width:100%}}
-
 
 /* FIX: dialog konfirmasi harus tampil di atas panel Owner (#pn z-index:60) */
 #glassConfirmModal{z-index:100}
@@ -136,7 +139,6 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;bord
 #grid .card:hover img{transform:scale(1.045);filter:saturate(1.08)}
 #grid .card button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
 #grid .card button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #3de0d033;filter:brightness(1.12)}
-@media(max-width:520px){#heroShowcase{min-height:175px;border-radius:20px}#heroShowcase .hero-copy{padding:22px 20px 42px}#heroShowcase .hero-copy p{font-size:.88rem;max-width:80%}#heroShowcase .hero-arrow{width:32px;height:32px}#heroShowcase .hero-prev{left:7px}#heroShowcase .hero-next{right:7px}}
 @media(prefers-reduced-motion:reduce){#heroShowcase *,#grid .card,.wrap,#shop{animation:none!important;transition:none!important;opacity:1!important}}
 
 /* ===== Update: logo, banner, kartu produk, detail, informasi ===== */
@@ -206,35 +208,25 @@ button,.btn{box-shadow:0 5px 16px rgba(0,0,0,.16);font-weight:650}button:focus-v
 @media(max-width:700px){.feature-hub{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-tile{min-height:72px;padding:11px}.wrap{padding:10px}.glass{border-radius:18px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card .b{padding:10px}.card .btns{gap:6px}.card .btns button{font-size:.82rem;padding:8px 4px}}
 @media(max-width:380px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.card h3{font-size:.9rem}.card .mu.cl2{font-size:.78rem}.feature-tile small{font-size:.7rem}}
 
-
 /* ===== Update 21 Des 2026 ===== */
-/* 1. Header menempel di atas saat scroll (desktop & HP) */
 html{scroll-padding-top:86px;scrollbar-gutter:stable}
 main.wrap>header:first-child{position:sticky;top:8px;z-index:35;align-items:center!important;background:linear-gradient(145deg,rgba(34,48,88,.94),rgba(20,27,54,.92));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
 @media(max-width:760px){main.wrap>header:first-child{top:6px}}
 #grid{scroll-margin-top:90px}
-/* 2. Tombol di dialog Detail: Wishlist kiri, BUY kanan, Tutup di bawah */
 .dact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .dact button{width:100%;padding:12px 10px}
 .dact .dclose{grid-column:1/-1}
-/* 3 & 9. Pilihan (bintang ulasan, jenis notifikasi) bertema glass di dalam dialog */
 .modal .glass-select{flex:none;width:100%;min-width:0}
 .modal .glass-select .select-menu{position:static;margin-top:8px;max-height:none}
 .modal .glass-select .select-trigger{padding:11px 14px}
-/* 5. Pemutar musik tanpa slider volume: garis durasi memanjang */
 #pl .player-controls #pg{width:100%}
-/* 7. Banner: ukuran SELALU sama, ada deskripsi atau tidak */
-#heroShowcase{height:clamp(230px,42vw,290px);min-height:0}
-#heroShowcase .hero-copy{height:100%;min-height:0;overflow:hidden;justify-content:center;padding-block:18px 30px;padding-inline:clamp(46px,8vw,84px);animation:heroCopyIn .3s ease both}
+#heroShowcase .hero-copy{height:100%;min-height:0;overflow:hidden;justify-content:center;padding-block:16px 28px;padding-inline:clamp(46px,7vw,76px);animation:heroCopyIn .3s ease both}
 #heroShowcase h2{font-size:clamp(1.2rem,3.4vw,1.9rem);margin:6px 0;max-width:600px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-#heroShowcase p{font-size:clamp(.85rem,2.2vw,1rem);line-height:1.5;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#heroShowcase p{font-size:clamp(.85rem,2.2vw,1rem);line-height:1.45;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #heroShowcase .hero-kicker{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #heroShowcase .hero-bg img{animation:none}
 @keyframes heroCopyIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:520px){#heroShowcase{height:230px;min-height:0}#heroShowcase .hero-copy{padding-block:16px 28px;padding-inline:46px}#heroShowcase .hero-copy p{max-width:100%}}
-/* 8. Dialog dari panel Owner harus tampil DI ATAS panel (z-index #pn = 60) */
 #mA{z-index:75}
-/* Halus saat membuka dialog, tanpa lompatan layar */
 .modal.on>.glass{animation:ownerPop .22s ease-out}
 .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .modal>.glass{overscroll-behavior:contain}
@@ -261,34 +253,7 @@ body:has(.modal.on),body:has(#pn.on){overflow:hidden}
 #pl .times{display:flex;justify-content:space-between;font-size:.72rem;opacity:.78;font-variant-numeric:tabular-nums;line-height:1.1}
 @media(prefers-reduced-motion:reduce){#pl.loading .cover{animation:none!important}}
 
-/* ===== Banner hero update: ukuran proporsional sesuai foto ===== */
-#heroShowcase{height:clamp(250px,46vw,430px)!important;min-height:0!important;border-radius:26px!important;margin-top:18px!important}
-#heroShowcase .hero-bg img{opacity:.72!important;object-position:center!important}
-#heroShowcase .hero-bg:after{background:linear-gradient(90deg,rgba(5,10,25,.88) 0%,rgba(5,10,25,.66) 48%,rgba(5,10,25,.18) 100%),linear-gradient(0deg,rgba(5,10,25,.34),transparent 58%)!important}
-#heroShowcase .hero-copy{height:100%!important;min-height:0!important;max-width:780px!important;justify-content:center!important;overflow:visible!important;padding:34px clamp(68px,8vw,100px) 54px!important}
-#heroShowcase .hero-kicker{font-size:clamp(.82rem,1.3vw,1rem)!important;letter-spacing:.08em!important}
-#heroShowcase h2{font-size:clamp(1.9rem,4.2vw,3rem)!important;line-height:1.1!important;max-width:680px!important;margin:12px 0!important;-webkit-line-clamp:3!important}
-#heroShowcase p{font-size:clamp(1rem,1.65vw,1.18rem)!important;line-height:1.55!important;max-width:590px!important;margin:0 0 22px!important;-webkit-line-clamp:3!important}
-#heroShowcase .hero-actions .btn{font-size:clamp(1rem,1.6vw,1.15rem)!important;font-weight:750!important;padding:13px 28px!important;border-radius:18px!important;min-height:54px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 10px 28px #0005,inset 0 1px 0 #ffffff35!important}
-#heroShowcase .hero-arrow{width:48px!important;height:48px!important;font-size:1.2rem!important}
-#heroShowcase .hero-prev{left:14px!important}#heroShowcase .hero-next{right:14px!important}
-#heroShowcase .hero-dots{right:24px!important;bottom:22px!important;gap:9px!important}
-#heroShowcase .hero-dot{width:10px!important;height:10px!important;min-width:10px!important}
-#heroShowcase .hero-dot.active{width:34px!important}
-@media(max-width:600px){
- #heroShowcase{height:245px!important;border-radius:22px!important}
- #heroShowcase .hero-copy{padding:26px 54px 52px!important;max-width:100%!important}
- #heroShowcase .hero-kicker{font-size:.78rem!important}
- #heroShowcase h2{font-size:clamp(1.55rem,7vw,2.05rem)!important;line-height:1.13!important;margin:9px 0!important}
- #heroShowcase p{font-size:.94rem!important;line-height:1.48!important;margin-bottom:17px!important;-webkit-line-clamp:3!important}
- #heroShowcase .hero-actions .btn{font-size:1rem!important;padding:11px 22px!important;min-height:48px!important}
- #heroShowcase .hero-arrow{width:34px!important;height:34px!important;font-size:1rem!important}
- #heroShowcase .hero-prev{left:7px!important}#heroShowcase .hero-next{right:7px!important}
- #heroShowcase .hero-dots{right:16px!important;bottom:16px!important}
-}
-
-
-/* ===== FINAL POLISH: rounded wishlist button + balanced hero banner ===== */
+/* ===== Rounded wishlist button + balanced hero banner ===== */
 .card .wish-toggle{
   display:flex!important; width:100%!important; min-height:48px!important;
   align-items:center!important; justify-content:center!important;
@@ -305,347 +270,1253 @@ body:has(.modal.on),body:has(#pn.on){overflow:hidden}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 2px rgba(61,224,208,.16)!important;
 }
 .card .wish-toggle:active{border-radius:999px!important;transform:scale(.985)!important}
-#heroShowcase{
-  height:clamp(240px,46vw,430px)!important; min-height:0!important;
-  aspect-ratio:auto!important; border-radius:26px!important;
-}
 #heroShowcase .hero-bg,#heroShowcase .hero-bg img{border-radius:inherit!important;overflow:hidden!important}
 #heroShowcase .hero-copy{
-  width:min(72%,780px)!important; max-width:780px!important;
-  padding:30px clamp(52px,7vw,86px) 48px!important;
+  width:min(78%,780px)!important; max-width:780px!important;
 }
 #heroShowcase h2{max-width:100%!important;overflow-wrap:anywhere}
 #heroShowcase p{max-width:100%!important}
-@media(max-width:600px){
-  #heroShowcase{height:245px!important;min-height:0!important;aspect-ratio:auto!important;border-radius:22px!important}
-  #heroShowcase .hero-copy{width:78%!important;padding:18px 8px 34px 42px!important}
-  #heroShowcase .hero-kicker{font-size:.72rem!important}
-  #heroShowcase h2{font-size:clamp(1.12rem,5.3vw,1.65rem)!important;line-height:1.12!important;margin:7px 0!important}
-  #heroShowcase p{font-size:clamp(.76rem,3.2vw,.9rem)!important;line-height:1.4!important;margin-bottom:10px!important;-webkit-line-clamp:2!important}
-  #heroShowcase .hero-actions .btn{font-size:.85rem!important;min-height:40px!important;padding:8px 16px!important;border-radius:999px!important}
-  #heroShowcase .hero-arrow{width:30px!important;height:30px!important}
-  #heroShowcase .hero-prev{left:6px!important}#heroShowcase .hero-next{right:6px!important}
-  #heroShowcase .hero-dots{right:12px!important;bottom:10px!important}
-}
 @media print{
   .card .wish-toggle,button,.btn{border-radius:999px!important;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .card .wish-toggle{background:linear-gradient(135deg,rgba(61,224,208,.22),rgba(167,139,250,.24))!important}
 }
 
-</style>
-<style id="reyy-banner-mobile-text-fix">
-/* Banner mobile: biarkan deskripsi membungkus dan menambah tinggi, bukan terpotong */
-@media (max-width: 520px) {
-  #heroShowcase {
-    height: 245px !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
+/* ===== Tap, komunitas & logo ===== */
+*{-webkit-tap-highlight-color:transparent}
+button,.btn,a,select,summary,label{touch-action:manipulation}
+button:focus:not(:focus-visible),.btn:focus:not(:focus-visible),select:focus:not(:focus-visible){outline:none}
+.comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.comm-btn{display:flex!important;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 8px;border-radius:18px;font-size:.92rem;line-height:1.25}
+#heroShowcase p{margin-bottom:0!important}
+.brand-logo{height:52px;max-width:220px}
+#store svg{width:54px;height:54px}
+.brand-name{font-size:1.75rem}
+@media(max-width:520px){.brand-logo{height:46px}#store svg{width:46px;height:46px}.brand-name{font-size:1.42rem;margin-left:8px}}
+
+/* ===== Ukuran banner disesuaikan seperti kotak pada gambar referensi ===== */
+#heroShowcase .hero-copy>*{flex:none!important;flex-shrink:0!important}
+#heroShowcase{
+  --hs:1;
+  --fk:clamp(1.05rem,1.8vw,1.35rem);
+  --ft:clamp(1.45rem,3.1vw,2.15rem);
+  --fp:clamp(.9rem,1.45vw,1.08rem);
+  height:clamp(230px, 38vw, 310px) !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  border-radius:22px !important;
+}
+#heroShowcase .hero-kicker{font-size:calc(var(--fk)*var(--hs))!important;letter-spacing:.04em!important;font-weight:800!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+#heroShowcase h2{font-size:calc(var(--ft)*var(--hs))!important;line-height:1.14!important}
+#heroShowcase p{font-size:calc(var(--fp)*var(--hs))!important;line-height:1.45!important}
+@media(max-width:600px){
+  #heroShowcase{
+    --fk:1.12rem;
+    --ft:clamp(1.32rem,5.4vw,1.65rem);
+    --fp:clamp(.88rem,3.6vw,1.02rem);
+    height:245px !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    border-radius:22px !important;
   }
-  #heroShowcase .hero-copy {
-    display: flex !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    justify-content: center !important;
-    align-items: flex-start !important;
-    overflow: visible !important;
-    padding: 30px 46px 58px !important;
+  #heroShowcase .hero-copy{
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:18px 44px 34px!important;
+    justify-content:center!important;
+    justify-content:safe center!important;
+    align-items:flex-start!important;
+    overflow:hidden!important;
   }
-  #heroShowcase h2 {
-    display: block !important;
-    max-width: 100% !important;
-    overflow: visible !important;
-    -webkit-line-clamp: unset !important;
-    line-height: 1.15 !important;
-    overflow-wrap: anywhere !important;
-  }
-  #heroShowcase p {
-    display: block !important;
-    max-width: 100% !important;
-    overflow: visible !important;
-    -webkit-line-clamp: unset !important;
-    -webkit-box-orient: initial !important;
-    line-height: 1.5 !important;
-    overflow-wrap: anywhere !important;
-    margin-bottom: 16px !important;
-  }
-  #heroShowcase .hero-actions {
-    max-width: 100% !important;
-    flex-wrap: wrap !important;
-  }
+  #heroShowcase h2{display:block!important;overflow:visible!important;margin:6px 0!important;-webkit-line-clamp:unset!important}
+  #heroShowcase p{margin:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:5!important;overflow:hidden!important;overflow-wrap:anywhere!important}
+  #heroShowcase .hero-arrow{width:32px;height:32px;font-size:1rem}
+  #heroShowcase .hero-prev{left:6px}#heroShowcase .hero-next{right:6px}
+  #heroShowcase .hero-dots{right:14px;bottom:12px}
 }
 </style>
-</head><body>
-<main class="wrap"><header class="glass row" style="padding:12px 18px;justify-content:space-between"><div id="store" role="img" aria-label="Reyy Store"></div>
-<div class="row"><button id="bCs" class="ib" aria-label="Customer Service" title="Customer Service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg></button><button id="bCm" class="ib o" aria-label="Komunitas" title="Komunitas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg></button></div></header>
-<div id="mt" class="glass" style="display:none;padding:26px;text-align:center;margin-top:14px"><h2>Sedang maintenance</h2></div>
-<section id="heroShowcase" aria-label="Produk unggulan">
-  <div class="hero-bg" id="heroBg"></div><div class="hero-copy" id="heroCopy"><span class="hero-kicker">REYY STORE</span><h2>Temukan produk digital favoritmu</h2><p>Pilih produk yang kamu butuhkan dengan mudah dan cepat.</p><div class="hero-actions"><a class="btn" href="#grid">Jelajahi produk</a></div></div>
-  <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Banner sebelumnya">‹</button><button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="Banner berikutnya">›</button><div class="hero-dots" id="heroDots"></div>
-</section>
-<section id="memberFeatures" aria-label="Fitur pelanggan">
-<div id="flashSaleView"></div>
-<div class="feature-hub">
-<button class="feature-tile" type="button" id="openWishlist"><b>♡ Wishlist</b><small>Simpan produk favorit</small></button>
-<button class="feature-tile" type="button" id="openTrack"><b>📦 Lacak pesanan</b><small>Cek status transaksi</small></button>
-<button class="feature-tile" type="button" id="openNotices"><b>🔔 Notifikasi</b><small>Promo & info toko</small></button>
-<button class="feature-tile" type="button" id="openPoints"><b>🏆 Poin member</b><small>Hadiah pelanggan</small></button>
-</div></section>
-<section id="shop"><div class="row" style="margin-top:14px"><input id="q" class="g" type="search" placeholder="Cari produk"><div class="glass-select" id="catSelect"><button type="button" class="select-trigger" aria-expanded="false">Semua kategori <span>⌄</span></button><div class="select-menu glass" role="listbox"></div></div><div class="glass-select" id="sortSelect"><button type="button" class="select-trigger" aria-expanded="false">Terbaru <span>⌄</span></button><div class="select-menu glass" role="listbox"><button type="button" data-value="">Terbaru</button><button type="button" data-value="a">Termurah</button><button type="button" data-value="d">Termahal</button></div></div><select id="cat" class="native-hidden" aria-hidden="true" tabindex="-1"></select><select id="srt" class="native-hidden" aria-hidden="true" tabindex="-1"><option value="">Terbaru</option><option value="a">Termurah</option><option value="d">Termahal</option></select></div><div class="grid" id="grid"></div></section>
-<footer class="mu" style="text-align:center;margin-top:26px" id="foot"></footer></main>
+</head>
+<body>
+<main class="wrap">
+  <header class="glass row" style="padding:12px 18px;justify-content:space-between">
+    <div id="store" role="img" aria-label="Reyy Store"></div>
+    <div class="row">
+      <button id="bCs" class="ib" aria-label="Customer Service" title="Customer Service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg>
+      </button>
+      <button id="bCm" class="ib o" aria-label="Komunitas" title="Komunitas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mt" class="glass" style="display:none;padding:26px;text-align:center;margin-top:14px"><h2>Sedang maintenance</h2></div>
+
+  <section id="heroShowcase" aria-label="Produk unggulan">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-copy" id="heroCopy">
+      <span class="hero-kicker">REYY STORE</span>
+      <h2>Temukan produk digital favoritmu</h2>
+      <p>Pilih produk yang kamu butuhkan dengan mudah dan cepat.</p>
+    </div>
+    <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Banner sebelumnya">‹</button>
+    <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="Banner berikutnya">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <section id="memberFeatures" aria-label="Fitur pelanggan">
+    <div id="flashSaleView"></div>
+    <div class="feature-hub">
+      <button class="feature-tile" type="button" id="openWishlist"><b>♡ Wishlist</b><small>Simpan produk favorit</small></button>
+      <button class="feature-tile" type="button" id="openTrack"><b>📦 Lacak pesanan</b><small>Cek status transaksi</small></button>
+      <button class="feature-tile" type="button" id="openNotices"><b>🔔 Notifikasi</b><small>Promo & info toko</small></button>
+      <button class="feature-tile" type="button" id="openPoints"><b>🏆 Poin member</b><small>Hadiah pelanggan</small></button>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="row" style="margin-top:14px">
+      <input id="q" class="g" type="search" placeholder="Cari produk">
+      <div class="glass-select" id="catSelect">
+        <button type="button" class="select-trigger" aria-expanded="false">Semua kategori <span>⌄</span></button>
+        <div class="select-menu glass" role="listbox"></div>
+      </div>
+      <div class="glass-select" id="sortSelect">
+        <button type="button" class="select-trigger" aria-expanded="false">Terbaru <span>⌄</span></button>
+        <div class="select-menu glass" role="listbox">
+          <button type="button" data-value="">Terbaru</button>
+          <button type="button" data-value="a">Termurah</button>
+          <button type="button" data-value="d">Termahal</button>
+        </div>
+      </div>
+      <select id="cat" class="native-hidden" aria-hidden="true" tabindex="-1"></select>
+      <select id="srt" class="native-hidden" aria-hidden="true" tabindex="-1">
+        <option value="">Terbaru</option>
+        <option value="a">Termurah</option>
+        <option value="d">Termahal</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer class="mu" style="text-align:center;margin-top:26px" id="foot"></footer>
+</main>
+
 <div class="modal" id="mA"><div class="glass" id="mAb"></div></div>
 <div id="pn"><div class="wrap" id="pnb"></div></div>
-<div id="pl" class="glass"><div class="player-top"><div class="cover" id="cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><img id="cvImg" alt="" hidden referrerpolicy="no-referrer"><span class="eq"><i></i><i></i><i></i></span></div><div class="player-meta"><b id="tt" class="player-status">Pilih musik untuk mulai</b><small id="ta"></small></div><button id="bSn" class="o sfx" type="button" aria-label="Efek suara" title="Efek suara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div>
-<div class="player-controls">
-<button id="pv" type="button" aria-label="Musik sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 6 8 12l11 6z"/></svg></button>
-<button id="pp" type="button" aria-label="Putar musik"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9z"/></svg></button>
-<button id="nx" type="button" aria-label="Musik berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 6l11 6-11 6z"/></svg></button>
-<div class="seek"><input id="pg" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posisi musik"><div class="times"><span id="tc">00:00</span><span id="td">00:00</span></div></div>
-<button id="favListOpen" class="o" type="button" aria-label="Daftar musik favorit" title="Daftar musik favorit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-</div></div>
+
+<div id="pl" class="glass">
+  <div class="player-top">
+    <div class="cover" id="cv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+      <img id="cvImg" alt="" hidden referrerpolicy="no-referrer">
+      <span class="eq"><i></i><i></i><i></i></span>
+    </div>
+    <div class="player-meta">
+      <b id="tt" class="player-status">Pilih musik untuk mulai</b>
+      <small id="ta"></small>
+    </div>
+    <button id="bSn" class="o sfx" type="button" aria-label="Efek suara" title="Efek suara">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+    </button>
+  </div>
+  <div class="player-controls">
+    <button id="pv" type="button" aria-label="Musik sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 6 8 12l11 6z"/></svg>
+    </button>
+    <button id="pp" type="button" aria-label="Putar musik">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9z"/></svg>
+    </button>
+    <button id="nx" type="button" aria-label="Musik berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 6l11 6-11 6z"/></svg>
+    </button>
+    <div class="seek">
+      <input id="pg" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posisi musik">
+      <div class="times"><span id="tc">00:00</span><span id="td">00:00</span></div>
+    </div>
+    <button id="favListOpen" class="o" type="button" aria-label="Daftar musik favorit" title="Daftar musik favorit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</div>
+
 <audio id="au" preload="metadata" playsinline></audio>
-<div class="modal" id="glassConfirmModal"><div class="glass owner-code-card"><h2 id="glassConfirmTitle">Konfirmasi</h2><p id="glassConfirmText" class="mu"></p><div class="owner-code-actions"><button class="o" id="glassConfirmNo">Batal</button><button id="glassConfirmYes">Ya, lanjutkan</button></div></div></div>
-<div class="modal" id="musicModal"><div class="glass music-card"><div class="music-head"><h2>Musik Reyy Store</h2></div><div class="music-search-row"><input id="musicSearch" type="search" placeholder="Cari lagu atau artis di Audius"><button id="musicSearchBtn">Cari</button></div><div class="music-tabs"><button id="musicTabSearch" class="active">Pencarian</button><button class="o" id="musicTabFav">Favorit</button></div><div id="musicResults" style="margin-top:10px"><p class="mu">Cari lagu untuk mulai mendengarkan.</p></div><p class="tg mu">Musik disediakan oleh kreator Audius. Hak penggunaan mengikuti ketentuan masing-masing kreator.</p><div class="music-footer"><button class="o" id="musicClose">Tutup</button></div></div></div>
-<div class="modal" id="ownerCodeModal" role="dialog" aria-modal="true" aria-labelledby="ownerCodeTitle"><div class="glass owner-code-card"><div class="logo" style="font-size:1.25rem">Reyy Store</div><h2 id="ownerCodeTitle" style="margin-top:10px">Akses Owner</h2><p class="mu">Masukkan kode rahasia untuk membuka gerbang Owner.</p><input id="ownerCodeInput" class="owner-code-input" type="password" autocomplete="off" placeholder="Kode akses Owner"><div class="owner-code-actions"><button type="button" class="o" id="ownerCodeCancel">Batal</button><button type="button" id="ownerCodeSubmit">Lanjutkan</button></div></div></div>
+
+<div class="modal" id="glassConfirmModal">
+  <div class="glass owner-code-card">
+    <h2 id="glassConfirmTitle">Konfirmasi</h2>
+    <p id="glassConfirmText" class="mu"></p>
+    <div class="owner-code-actions">
+      <button class="o" id="glassConfirmNo">Batal</button>
+      <button id="glassConfirmYes">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="musicModal">
+  <div class="glass music-card">
+    <div class="music-head"><h2>Musik Reyy Store</h2></div>
+    <div class="music-search-row">
+      <input id="musicSearch" type="search" placeholder="Cari lagu atau artis di Audius">
+      <button id="musicSearchBtn">Cari</button>
+    </div>
+    <div class="music-tabs">
+      <button id="musicTabSearch" class="active">Pencarian</button>
+      <button class="o" id="musicTabFav">Favorit</button>
+    </div>
+    <div id="musicResults" style="margin-top:10px"><p class="mu">Cari lagu untuk mulai mendengarkan.</p></div>
+    <p class="tg mu">Musik disediakan oleh kreator Audius. Hak penggunaan mengikuti ketentuan masing-masing kreator.</p>
+    <div class="music-footer"><button class="o" id="musicClose">Tutup</button></div>
+  </div>
+</div>
+
+<div class="modal" id="ownerCodeModal" role="dialog" aria-modal="true" aria-labelledby="ownerCodeTitle">
+  <div class="glass owner-code-card">
+    <div class="logo" style="font-size:1.25rem">Reyy Store</div>
+    <h2 id="ownerCodeTitle" style="margin-top:10px">Akses Owner</h2>
+    <p class="mu">Masukkan kode rahasia untuk membuka gerbang Owner.</p>
+    <input id="ownerCodeInput" class="owner-code-input" type="password" autocomplete="off" placeholder="Kode akses Owner">
+    <div class="owner-code-actions">
+      <button type="button" class="o" id="ownerCodeCancel">Batal</button>
+      <button type="button" id="ownerCodeSubmit">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
-const safeUrl=(value,schemes=['https:'])=>{try{const u=new URL(String(value||''));return schemes.includes(u.protocol)?u.href:''}catch{return ''}};
-const toast=(m,e)=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast'+(e?' e':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
-/* ===== DATA (tersimpan di browser/localStorage) ===== */
-const DEF={store:'Reyy Store',slogan:'Selamat datang! Temukan kebutuhan digitalmu di Reyy Store.',wa:'',tg:'',csWa:'',csTg:'',csDiscord:'',comm:{show:true,wa:'',tg:'',discord:'',tiktok:''},footer:'© Reyy Store',logo:'',banners:[],info:[{title:'Cara memesan',text:'Pilih produk, tekan Beli, lalu lanjutkan konfirmasi lewat WhatsApp atau Telegram Owner.'},{title:'Pembayaran',text:'Detail metode pembayaran dikirim setelah pesanan dibuat.'},{title:'Bantuan',text:'Ada kendala? Hubungi Customer Service kapan saja.'}],maintenance:false,musicOn:true,music:[],audiusKey:'',payments:[],promos:[],notices:[],flashSale:{active:false,percent:10,end:''}};
-let D=null;try{D=JSON.parse(localStorage.getItem('reyy'))}catch{}
+// Utilitas dasar DOM, sanitasi teks, format harga, URL aman, dan notifikasi toast
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const safeUrl=(value,schemes=['https:'])=>{
+  try{const u=new URL(String(value||''));return schemes.includes(u.protocol)?u.href:''}catch{return ''}
+};
+const toast=(m,e)=>{
+  document.querySelectorAll('.toast').forEach(x=>x.remove());
+  const t=document.createElement('div');
+  t.className='toast'+(e?' e':'');
+  t.textContent=m;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2600);
+};
+
+// Inisialisasi state utama toko & normalisasi data produk/konfigurasi
+const DEF={
+  store:'Reyy Store',
+  slogan:'Selamat datang! Temukan kebutuhan digitalmu di Reyy Store.',
+  wa:'',tg:'',csWa:'',csTg:'',csDiscord:'',
+  comm:{show:true,wa:'',tg:'',discord:'',tiktok:''},
+  footer:'© Reyy Store',
+  logo:'',
+  banners:[],
+  info:[
+    {title:'Cara memesan',text:'Pilih produk, tekan Beli, lalu lanjutkan konfirmasi lewat WhatsApp atau Telegram Owner.'},
+    {title:'Pembayaran',text:'Detail metode pembayaran dikirim setelah pesanan dibuat.'},
+    {title:'Bantuan',text:'Ada kendala? Hubungi Customer Service kapan saja.'}
+  ],
+  maintenance:false,musicOn:true,music:[],audiusKey:'',payments:[],promos:[],notices:[],
+  flashSale:{active:false,percent:10,end:''}
+};
+
+let D=null;
+try{D=JSON.parse(localStorage.getItem('reyy'))}catch{}
 D=D||{products:[{id:1,name:'Contoh Produk Digital',description:'Edit atau hapus lewat panel Owner',price:25000,category:'Umum',stock:10,image:'',active:1}],orders:[],hash:''};
-D.products=Array.isArray(D.products)?D.products:[];D.orders=Array.isArray(D.orders)?D.orders:[];
-D.cfg={...DEF,...(D.cfg||{})};D.cfg.comm={...DEF.comm,...(D.cfg.comm||{})};D.cfg.promos=Array.isArray(D.cfg.promos)?D.cfg.promos:[];D.cfg.notices=Array.isArray(D.cfg.notices)?D.cfg.notices:[];D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};D.reviews=Array.isArray(D.reviews)?D.reviews:[];D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
-const norm=()=>D.products.forEach(p=>{p.stock=Math.max(0,Number(p.stock)||0);p.active=p.active===0?0:1;p.price=Math.max(0,Number(p.price)||0);p.images=Array.isArray(p.images)?p.images:(p.image?[p.image]:[]);p.logo=typeof p.logo==='string'?p.logo:''});norm();
+D.products=Array.isArray(D.products)?D.products:[];
+D.orders=Array.isArray(D.orders)?D.orders:[];
+D.cfg={...DEF,...(D.cfg||{})};
+D.cfg.comm={...DEF.comm,...(D.cfg.comm||{})};
+D.cfg.promos=Array.isArray(D.cfg.promos)?D.cfg.promos:[];
+D.cfg.notices=Array.isArray(D.cfg.notices)?D.cfg.notices:[];
+D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};
+D.reviews=Array.isArray(D.reviews)?D.reviews:[];
+D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
+
+const norm=()=>D.products.forEach(p=>{
+  p.stock=Math.max(0,Number(p.stock)||0);
+  p.active=p.active===0?0:1;
+  p.price=Math.max(0,Number(p.price)||0);
+  p.images=Array.isArray(p.images)?p.images:(p.image?[p.image]:[]);
+  p.logo=typeof p.logo==='string'?p.logo:'';
+});
+norm();
 const cov=p=>p.logo||(p.images&&p.images[0])||'';
-/* ===== SINKRONISASI KE SEMUA PENGUNJUNG =====
-   Isi SYNC_URL dengan URL Firebase Realtime Database, contoh: https://nama-proyek-default-rtdb.firebaseio.com
-   Tanpa ini, perubahan Owner hanya tersimpan di perangkat Owner. */
+
+// Sinkronisasi data ke Firebase Realtime Database (jika dikonfigurasi)
 const SYNC_URL='https://reyy-store-6b774-default-rtdb.asia-southeast1.firebasedatabase.app';
 let pushT;
-const save=()=>{try{localStorage.setItem('reyy',JSON.stringify(D))}catch{toast('Penyimpanan penuh (foto terlalu besar?)',1)}push()};
-function push(){const k=localStorage.getItem('reyyKey');if(!SYNC_URL||!k||!sessionStorage.reyyOwn)return;clearTimeout(pushT);pushT=setTimeout(()=>fetch(SYNC_URL.replace(/\/$/,'')+'/store.json?auth='+encodeURIComponent(k),{method:'PUT',body:JSON.stringify({products:D.products,cfg:D.cfg,orders:D.orders,reviews:D.reviews||[],memberPoints:D.memberPoints||{}})}).then(r=>{if(!r.ok)throw r.status;toast('Tersinkron ke server')}).catch(e=>toast(typeof e==='number'?(e===401||e===403?'Kunci tulis ditolak (HTTP '+e+'). Salin ulang kuncinya.':'Server menolak (HTTP '+e+')'):'Tidak bisa terhubung ke Firebase. Buka toko lewat Chrome, bukan pratinjau.',1)),700)}
-async function pull(){if(!SYNC_URL||(sessionStorage.reyyOwn&&location.hash==='#owner'))return;try{const r=await fetch(SYNC_URL.replace(/\/$/,'')+'/store.json',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(!x||!Array.isArray(x.products)||!x.cfg)return;const sig=JSON.stringify([x.products,x.cfg,x.orders,x.reviews,x.memberPoints]);if(sig===window._pullSig)return;window._pullSig=sig;D.products=x.products;if(Array.isArray(x.orders))D.orders=x.orders;if(Array.isArray(x.reviews))D.reviews=x.reviews;if(x.memberPoints&&typeof x.memberPoints==='object')D.memberPoints=x.memberPoints;D.cfg={...DEF,...x.cfg};D.cfg.comm={...DEF.comm,...(x.cfg.comm||{})};['music','payments','banners','info','promos','notices'].forEach(k=>D.cfg[k]=Array.isArray(D.cfg[k])?D.cfg[k]:(DEF[k]||[]));D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};D.reviews=Array.isArray(D.reviews)?D.reviews:[];D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};norm();try{localStorage.setItem('reyy',JSON.stringify(D))}catch{}draw()}catch{}}
-const imgFile=(f,max=1200,type='image/jpeg')=>new Promise((ok,no)=>{if(!f||!f.type.startsWith('image/'))return no();const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL(type,.78))};i.src=r.result};r.readAsDataURL(f)});
+const save=()=>{
+  try{localStorage.setItem('reyy',JSON.stringify(D))}catch{toast('Penyimpanan penuh (foto terlalu besar?)',1)}
+  push();
+};
+function push(){
+  const k=localStorage.getItem('reyyKey');
+  if(!SYNC_URL||!k||!sessionStorage.reyyOwn)return;
+  clearTimeout(pushT);
+  pushT=setTimeout(()=>fetch(SYNC_URL.replace(/\/$/,'')+'/store.json?auth='+encodeURIComponent(k),{
+    method:'PUT',
+    body:JSON.stringify({products:D.products,cfg:D.cfg,orders:D.orders,reviews:D.reviews||[],memberPoints:D.memberPoints||{}})
+  }).then(r=>{
+    if(!r.ok)throw r.status;
+    toast('Tersinkron ke server');
+  }).catch(e=>toast(typeof e==='number'?(e===401||e===403?'Kunci tulis ditolak (HTTP '+e+'). Salin ulang kuncinya.':'Server menolak (HTTP '+e+')'):'Tidak bisa terhubung ke Firebase. Buka toko lewat Chrome, bukan pratinjau.',1)),700);
+}
+async function pull(){
+  if(!SYNC_URL||(sessionStorage.reyyOwn&&location.hash==='#owner'))return;
+  try{
+    const r=await fetch(SYNC_URL.replace(/\/$/,'')+'/store.json',{cache:'no-store'});
+    if(!r.ok)return;
+    const x=await r.json();
+    if(!x||!Array.isArray(x.products)||!x.cfg)return;
+    const sig=JSON.stringify([x.products,x.cfg,x.orders,x.reviews,x.memberPoints]);
+    if(sig===window._pullSig)return;
+    window._pullSig=sig;
+    D.products=x.products;
+    if(Array.isArray(x.orders))D.orders=x.orders;
+    if(Array.isArray(x.reviews))D.reviews=x.reviews;
+    if(x.memberPoints&&typeof x.memberPoints==='object')D.memberPoints=x.memberPoints;
+    D.cfg={...DEF,...x.cfg};
+    D.cfg.comm={...DEF.comm,...(D.cfg.comm||{})};
+    ['music','payments','banners','info','promos','notices'].forEach(k=>D.cfg[k]=Array.isArray(D.cfg[k])?D.cfg[k]:(DEF[k]||[]));
+    D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};
+    D.reviews=Array.isArray(D.reviews)?D.reviews:[];
+    D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
+    norm();
+    try{localStorage.setItem('reyy',JSON.stringify(D))}catch{}
+    draw();
+  }catch{}
+}
+
+// Kompresi gambar unggahan via canvas
+const imgFile=(f,max=1200,type='image/jpeg')=>new Promise((ok,no)=>{
+  if(!f||!f.type.startsWith('image/'))return no();
+  const r=new FileReader();
+  r.onerror=no;
+  r.onload=()=>{
+    const i=new Image();
+    i.onerror=no;
+    i.onload=()=>{
+      const k=Math.min(1,max/Math.max(i.width,i.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(i.width*k);
+      c.height=Math.round(i.height*k);
+      c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+      ok(c.toDataURL(type,.78));
+    };
+    i.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+
 const DEFLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3de0d0"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M24 3 43 14v20L24 45 5 34V14z" fill="url(#lg1)"/><path d="M17 34V15h8.5a5.5 5.5 0 0 1 0 11H17m8 0 6.5 8" fill="none" stroke="#0b1020" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-/* ===== CLICK EFFECT + SOUND GLOBAL ===== */
-let fx={on:true,vol:.5};try{Object.assign(fx,JSON.parse(localStorage.getItem('reyyfx')||'{}'))}catch{}let ac;
-const pop=()=>{if(!fx.on||fx.vol<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(950,t);o.frequency.exponentialRampToValueAtTime(380,t+.09);g.gain.setValueAtTime(fx.vol*.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.13)}catch{}};
-document.addEventListener('pointerdown',e=>{const el=e.target.closest('button,a,.btn,select');if(!el||el.disabled)return;const r=document.createElement('span');r.className='rp';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),600);if(el.matches('button,.btn'))pop()},{passive:true});
-/* ===== MODAL ===== */
-const open=(h,cls,noX)=>{delete $('#mAb').dataset.view;$('#mAb').className='glass'+(cls?' '+cls:'');$('#mAb').innerHTML=h+(noX?'':'<p><button class="o" data-x>Tutup</button></p>');$('#mA').classList.add('on')};
-function glassConfirm(message){return new Promise(resolve=>{const m=$('#glassConfirmModal');$('#glassConfirmText').textContent=message;m.classList.add('on');const done=v=>{m.classList.remove('on');$('#glassConfirmNo').onclick=null;$('#glassConfirmYes').onclick=null;resolve(v)};$('#glassConfirmNo').onclick=()=>done(false);$('#glassConfirmYes').onclick=()=>done(true);m.onclick=e=>{if(e.target===m)done(false)}})};
-document.addEventListener('click',e=>{if(e.target.matches('[data-x]')||e.target.id==='mA')$('#mA').classList.remove('on')});
-/* ===== KATALOG ===== */
-function closeGlassMenus(){document.querySelectorAll('.glass-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.select-trigger')?.setAttribute('aria-expanded','false')})}
+
+// Efek suara klik & riak sentuhan/pointer
+let fx={on:true,vol:.5};
+try{Object.assign(fx,JSON.parse(localStorage.getItem('reyyfx')||'{}'))}catch{}
+let ac;
+const pop=()=>{
+  if(!fx.on||fx.vol<=0)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(950,t);
+    o.frequency.exponentialRampToValueAtTime(380,t+.09);
+    g.gain.setValueAtTime(fx.vol*.3,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.12);
+    o.connect(g);g.connect(ac.destination);
+    o.start(t);o.stop(t+.13);
+  }catch{}
+};
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('button,a,.btn,select');
+  if(!el||el.disabled)return;
+  const r=document.createElement('span');
+  r.className='rp';
+  r.style.left=e.clientX+'px';
+  r.style.top=e.clientY+'px';
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+  if(el.matches('button,.btn'))pop();
+},{passive:true});
+
+// Modal & konfirmasi custom glass
+const open=(h,cls,noX)=>{
+  delete $('#mAb').dataset.view;
+  $('#mAb').className='glass'+(cls?' '+cls:'');
+  $('#mAb').innerHTML=h+(noX?'':'<p><button class="o" data-x>Tutup</button></p>');
+  $('#mA').classList.add('on');
+};
+function glassConfirm(message){
+  return new Promise(resolve=>{
+    const m=$('#glassConfirmModal');
+    $('#glassConfirmText').textContent=message;
+    m.classList.add('on');
+    const done=v=>{
+      m.classList.remove('on');
+      $('#glassConfirmNo').onclick=null;
+      $('#glassConfirmYes').onclick=null;
+      resolve(v);
+    };
+    $('#glassConfirmNo').onclick=()=>done(false);
+    $('#glassConfirmYes').onclick=()=>done(true);
+    m.onclick=e=>{if(e.target===m)done(false)};
+  });
+}
+document.addEventListener('click',e=>{
+  if(e.target.matches('[data-x]')||e.target.id==='mA')$('#mA').classList.remove('on');
+});
+
+// Dropdown glass kustom yang tersinkron dengan <select> tersembunyi
+function closeGlassMenus(){
+  document.querySelectorAll('.glass-select.open').forEach(x=>{
+    x.classList.remove('open');
+    x.querySelector('.select-trigger')?.setAttribute('aria-expanded','false');
+  });
+}
 function setupGlassSelect(rootId,selectId,items){
- const root=$('#'+rootId),sel=$('#'+selectId);if(!root||!sel)return;
- const trigger=root.querySelector('.select-trigger'),menu=root.querySelector('.select-menu');
- menu.innerHTML=items.map(it=>`<button type="button" role="option" data-value="${esc(it.value)}" class="${String(it.value)===String(sel.value)?'active':''}">${esc(it.label)}</button>`).join('');
- trigger.firstChild.textContent=items.find(it=>String(it.value)===String(sel.value))?.label||items[0]?.label||'Pilih';
- trigger.onclick=()=>{const was=root.classList.contains('open');closeGlassMenus();if(!was){root.classList.add('open');trigger.setAttribute('aria-expanded','true')}};
- menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.value;sel.dispatchEvent(new Event('input',{bubbles:true}));menu.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));trigger.firstChild.textContent=b.textContent;closeGlassMenus()});
+  const root=$('#'+rootId),sel=$('#'+selectId);
+  if(!root||!sel)return;
+  const trigger=root.querySelector('.select-trigger'),menu=root.querySelector('.select-menu');
+  menu.innerHTML=items.map(it=>`<button type="button" role="option" data-value="${esc(it.value)}" class="${String(it.value)===String(sel.value)?'active':''}">${esc(it.label)}</button>`).join('');
+  trigger.firstChild.textContent=items.find(it=>String(it.value)===String(sel.value))?.label||items[0]?.label||'Pilih';
+  trigger.onclick=()=>{
+    const was=root.classList.contains('open');
+    closeGlassMenus();
+    if(!was){root.classList.add('open');trigger.setAttribute('aria-expanded','true')}
+  };
+  menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    sel.value=b.dataset.value;
+    sel.dispatchEvent(new Event('input',{bubbles:true}));
+    menu.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+    trigger.firstChild.textContent=b.textContent;
+    closeGlassMenus();
+  });
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.glass-select'))closeGlassMenus()});
-function gSel(id,items,val){const cur=items.find(i=>String(i.value)===String(val))||items[0];return `<div class="glass-select" id="${id}Box"><button type="button" class="select-trigger" aria-expanded="false">${esc(cur.label)} <span>⌄</span></button><div class="select-menu glass" role="listbox"></div></div><select id="${id}" class="native-hidden" aria-hidden="true" tabindex="-1">${items.map(i=>`<option value="${esc(i.value)}" ${String(i.value)===String(cur.value)?'selected':''}>${esc(i.label)}</option>`).join('')}</select>`}
+function gSel(id,items,val){
+  const cur=items.find(i=>String(i.value)===String(val))||items[0];
+  return `<div class="glass-select" id="${id}Box"><button type="button" class="select-trigger" aria-expanded="false">${esc(cur.label)} <span>⌄</span></button><div class="select-menu glass" role="listbox"></div></div><select id="${id}" class="native-hidden" aria-hidden="true" tabindex="-1">${items.map(i=>`<option value="${esc(i.value)}" ${String(i.value)===String(cur.value)?'selected':''}>${esc(i.label)}</option>`).join('')}</select>`;
+}
+
+// Banner hero showcase & penyesuaian skala tipografi agar muat rapi di dalam kotak
 let heroIndex=0,heroItems=[];
 const DEFB={tag:'Reyy Store',title:'Digital Premium, Dikurasi untuk Anda',text:'Produk dan layanan digital terpercaya dengan proses cepat, harga transparan, dan dukungan sepenuh hati.'};
-const heroPre=new Set();let heroKey='';
+const heroPre=new Set();
+let heroKey='';
+
 function renderHero(){
- const L=(D.cfg.banners||[]).filter(b=>b&&(b.image||b.title));heroItems=L.length?L:[DEFB];
- heroIndex=((heroIndex%heroItems.length)+heroItems.length)%heroItems.length;const b=heroItems[heroIndex];
- heroItems.forEach(x=>{if(x.image&&!heroPre.has(x.image)){heroPre.add(x.image);const im=new Image();im.decoding='async';im.src=x.image}});
- const key=JSON.stringify([heroIndex,heroItems.length,b]);if(key===heroKey)return;heroKey=key;
- const heroBg=$('#heroBg'),oldBg=heroBg.querySelector('img');
- if(b.image){
-  const nextBg=document.createElement('img');nextBg.alt='';nextBg.decoding='async';
-  nextBg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s cubic-bezier(.22,.61,.36,1);';nextBg.style.setProperty('opacity','0','important');
-  nextBg.src=b.image;heroBg.appendChild(nextBg);
-  const reveal=()=>{requestAnimationFrame(()=>{nextBg.style.setProperty('opacity','1','important');if(oldBg){oldBg.style.transition='opacity .8s cubic-bezier(.22,.61,.36,1)';oldBg.style.setProperty('opacity','0','important');setTimeout(()=>oldBg.remove(),850)}})};
-  if(nextBg.complete&&nextBg.naturalWidth)reveal();else{nextBg.onload=reveal;nextBg.onerror=()=>{nextBg.remove()}}
- }else if(oldBg){oldBg.style.transition='opacity .8s ease';oldBg.style.setProperty('opacity','0','important');setTimeout(()=>oldBg.remove(),850)}
- const only=!!b.image&&!b.tag&&!b.title&&!b.text;$('#heroShowcase').classList.toggle('photo',only);
- $('#heroCopy').innerHTML=only?'':`${b.tag?`<span class="hero-kicker">${esc(b.tag)}</span>`:''}${b.title?`<h2>${esc(b.title)}</h2>`:''}${b.text?`<p>${esc(b.text)}</p>`:''}<div class="hero-actions"><a class="btn" href="#grid">Lihat koleksi</a></div>`;
- $('#heroDots').innerHTML=heroItems.length>1?heroItems.slice(0,12).map((_,i)=>`<button type="button" class="hero-dot ${i===heroIndex?'active':''}" data-hero-dot="${i}" aria-label="Banner ${i+1}"></button>`).join(''):'';
- const many=heroItems.length>1;$('#heroPrev').style.display=many?'':'none';$('#heroNext').style.display=many?'':'none';
+  const L=(D.cfg.banners||[]).filter(b=>b&&(b.image||b.title));
+  heroItems=L.length?L:[DEFB];
+  heroIndex=((heroIndex%heroItems.length)+heroItems.length)%heroItems.length;
+  const b=heroItems[heroIndex];
+  heroItems.forEach(x=>{
+    if(x.image&&!heroPre.has(x.image)){
+      heroPre.add(x.image);
+      const im=new Image();im.decoding='async';im.src=x.image;
+    }
+  });
+  const key=JSON.stringify([heroIndex,heroItems.length,b]);
+  if(key===heroKey)return;
+  heroKey=key;
+  const dim=(!!b.image&&!b.tag&&!b.title&&!b.text)?1:.72;
+  const heroBg=$('#heroBg'),oldBg=heroBg.querySelector('img');
+  if(b.image){
+    const nextBg=document.createElement('img');
+    nextBg.alt='';nextBg.decoding='async';
+    nextBg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s cubic-bezier(.22,.61,.36,1);';
+    nextBg.style.setProperty('opacity','0','important');
+    nextBg.src=b.image;
+    heroBg.appendChild(nextBg);
+    const reveal=()=>{
+      requestAnimationFrame(()=>{
+        nextBg.style.setProperty('opacity',String(dim),'important');
+        if(oldBg){
+          oldBg.style.transition='opacity .8s cubic-bezier(.22,.61,.36,1)';
+          oldBg.style.setProperty('opacity','0','important');
+          setTimeout(()=>oldBg.remove(),850);
+        }
+      });
+    };
+    if(nextBg.complete&&nextBg.naturalWidth)reveal();
+    else{nextBg.onload=reveal;nextBg.onerror=()=>{nextBg.remove()}}
+  }else if(oldBg){
+    oldBg.style.transition='opacity .8s ease';
+    oldBg.style.setProperty('opacity','0','important');
+    setTimeout(()=>oldBg.remove(),850);
+  }
+  const only=!!b.image&&!b.tag&&!b.title&&!b.text;
+  $('#heroShowcase').classList.toggle('photo',only);
+  $('#heroCopy').innerHTML=only?'':`${b.tag?`<span class="hero-kicker">${esc(b.tag)}</span>`:''}${b.title?`<h2>${esc(b.title)}</h2>`:''}${b.text?`<p>${esc(b.text)}</p>`:''}`;
+  $('#heroDots').innerHTML=heroItems.length>1?heroItems.slice(0,12).map((_,i)=>`<button type="button" class="hero-dot ${i===heroIndex?'active':''}" data-hero-dot="${i}" aria-label="Banner ${i+1}"></button>`).join(''):'';
+  const many=heroItems.length>1;
+  $('#heroPrev').style.display=many?'':'none';
+  $('#heroNext').style.display=many?'':'none';
+  fitHero();
 }
-function moveHero(step){if(heroItems.length<2)return;heroIndex=(heroIndex+step+heroItems.length)%heroItems.length;renderHero()}
-$('#heroPrev').onclick=()=>moveHero(-1);$('#heroNext').onclick=()=>moveHero(1);
-$('#heroDots').addEventListener('click',e=>{const i=e.target.dataset.heroDot;if(i===undefined)return;heroIndex=Number(i);renderHero()});
-$('#heroCopy').addEventListener('click',e=>{const id=e.target.dataset.heroBuy;if(!id)return;const card=$(`#grid [data-buy="${id}"]`);if(card){card.click()}else{const p=D.products.find(x=>String(x.id)===String(id));if(p)open(`<h3>${esc(p.name)}</h3><p class="pr">${rp(p.price)}</p><p>${esc(p.description||'')}</p>`)}});
-if(window._reyyHeroTimer)clearInterval(window._reyyHeroTimer);window._reyyHeroTimer=setInterval(()=>{if(!document.hidden&&heroItems.length>1)moveHero(1)},5200);
-function draw(){const c=D.cfg;document.title=c.store+' | Digital Store';const bk=c.logo+'|'+c.store;if(bk!==draw._bk){draw._bk=bk;$('#store').innerHTML=(c.logo?`<img class="brand-logo" src="${esc(c.logo)}" alt="">`:DEFLOGO)+`<span class="logo brand-name">${esc(c.store)}</span>`}$('#foot').textContent=c.footer;$('#mt').style.display=c.maintenance?'block':'none';$('#shop').style.display=c.maintenance?'none':'block';$('#heroShowcase').style.display=c.maintenance?'none':'';$('#bCm').style.display=c.comm.show?'':'none';
-const cs=$('#cat'),cur=cs.value,cats=[...new Set(D.products.filter(p=>p.active).map(p=>p.category))];cs.innerHTML='<option value="">Semua kategori</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');cs.value=cur;
-setupGlassSelect('catSelect','cat',[{value:'',label:'Semua kategori'},...cats.map(x=>({value:x,label:x}))]);
-setupGlassSelect('sortSelect','srt',[{value:'',label:'Terbaru'},{value:'a',label:'Termurah'},{value:'d',label:'Termahal'}]);
-renderHero();renderFlash();list();music()}
-function list(){const q=$('#q').value.toLowerCase(),c=$('#cat').value,s=$('#srt').value;let l=D.products.filter(p=>p.active&&(!c||p.category===c)&&(p.name+p.description).toLowerCase().includes(q));if(s)l.sort((a,b)=>s==='a'?a.price-b.price:b.price-a.price);else l=l.slice().reverse();
-const html=l.map(p=>`<article class="glass card"><div class="cimg">${cov(p)?`<img src="${esc(cov(p))}" alt="" loading="lazy">`:`<div class="ph ini">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</div>`}</div><div class="b"><span class="tg">${esc(p.category)}</span><h3 class="cl2">${esc(p.name)}</h3><div class="mu cl2">${esc(p.description)}</div><div class="meta"><span class="pr">${rp(featurePrice(p))}</span><span class="tg">${p.stock>0?'Stok '+p.stock:'Habis'}</span></div><div class="btns"><button class="o" data-det="${p.id}">Detail</button><button data-buy="${p.id}" ${p.stock>0?'':'disabled'}>Beli</button></div><button class="o wish-toggle" type="button" data-wish="${p.id}">${isWished(p.id)?'♥ Tersimpan':'♡ Wishlist'}</button></div></article>`).join('')||'<p class="mu">Belum ada produk.</p>';if(html===list._h)return;list._h=html;$('#grid').innerHTML=html}
+
+function fitHero(){
+  const hs=$('#heroShowcase'),c=$('#heroCopy');
+  if(!hs||!c)return;
+  hs.style.setProperty('--hs','1');
+  if(hs.classList.contains('photo')||!hs.offsetParent)return;
+  let k=1;
+  for(let i=0;i<10&&c.scrollHeight>c.clientHeight+1;i++){
+    k=Math.max(.68,k-.04);
+    hs.style.setProperty('--hs',String(k));
+  }
+}
+addEventListener('resize',()=>{clearTimeout(fitHero._t);fitHero._t=setTimeout(fitHero,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitHero());
+
+function moveHero(step){
+  if(heroItems.length<2)return;
+  heroIndex=(heroIndex+step+heroItems.length)%heroItems.length;
+  renderHero();
+}
+$('#heroPrev').onclick=()=>moveHero(-1);
+$('#heroNext').onclick=()=>moveHero(1);
+$('#heroDots').addEventListener('click',e=>{
+  const i=e.target.dataset.heroDot;
+  if(i===undefined)return;
+  heroIndex=Number(i);
+  renderHero();
+});
+$('#heroCopy').addEventListener('click',e=>{
+  const id=e.target.dataset.heroBuy;
+  if(!id)return;
+  const card=$(`#grid [data-buy="${id}"]`);
+  if(card){card.click()}
+  else{
+    const p=D.products.find(x=>String(x.id)===String(id));
+    if(p)open(`<h3>${esc(p.name)}</h3><p class="pr">${rp(p.price)}</p><p>${esc(p.description||'')}</p>`);
+  }
+});
+if(window._reyyHeroTimer)clearInterval(window._reyyHeroTimer);
+window._reyyHeroTimer=setInterval(()=>{if(!document.hidden&&heroItems.length>1)moveHero(1)},5200);
+
+// Render utama toko & daftar katalog produk
+function draw(){
+  const c=D.cfg;
+  document.title=c.store+' | Digital Store';
+  const bk=c.logo+'|'+c.store;
+  if(bk!==draw._bk){
+    draw._bk=bk;
+    $('#store').innerHTML=(c.logo?`<img class="brand-logo" src="${esc(c.logo)}" alt="">`:DEFLOGO)+`<span class="logo brand-name">${esc(c.store)}</span>`;
+  }
+  $('#foot').textContent=c.footer;
+  $('#mt').style.display=c.maintenance?'block':'none';
+  $('#shop').style.display=c.maintenance?'none':'block';
+  $('#heroShowcase').style.display=c.maintenance?'none':'';
+  $('#bCm').style.display=c.comm.show?'':'none';
+
+  const cs=$('#cat'),cur=cs.value;
+  const cats=[...new Set(D.products.filter(p=>p.active).map(p=>p.category))];
+  cs.innerHTML='<option value="">Semua kategori</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  cs.value=cur;
+  setupGlassSelect('catSelect','cat',[{value:'',label:'Semua kategori'},...cats.map(x=>({value:x,label:x}))]);
+  setupGlassSelect('sortSelect','srt',[{value:'',label:'Terbaru'},{value:'a',label:'Termurah'},{value:'d',label:'Termahal'}]);
+
+  renderHero();
+  renderFlash();
+  list();
+  music();
+}
+
+function list(){
+  const q=$('#q').value.toLowerCase(),c=$('#cat').value,s=$('#srt').value;
+  let l=D.products.filter(p=>p.active&&(!c||p.category===c)&&(p.name+p.description).toLowerCase().includes(q));
+  if(s)l.sort((a,b)=>s==='a'?a.price-b.price:b.price-a.price);
+  else l=l.slice().reverse();
+
+  const html=l.map(p=>`
+    <article class="glass card">
+      <div class="cimg">${cov(p)?`<img src="${esc(cov(p))}" alt="" loading="lazy">`:`<div class="ph ini">${esc((p.name||'?').trim().charAt(0).toUpperCase())}</div>`}</div>
+      <div class="b">
+        <span class="tg">${esc(p.category)}</span>
+        <h3 class="cl2">${esc(p.name)}</h3>
+        <div class="mu cl2">${esc(p.description)}</div>
+        <div class="meta"><span class="pr">${rp(featurePrice(p))}</span><span class="tg">${p.stock>0?'Stok '+p.stock:'Habis'}</span></div>
+        <div class="btns"><button class="o" data-det="${p.id}">Detail</button><button data-buy="${p.id}" ${p.stock>0?'':'disabled'}>Beli</button></div>
+        <button class="o wish-toggle" type="button" data-wish="${p.id}">${isWished(p.id)?'♥ Tersimpan':'♡ Wishlist'}</button>
+      </div>
+    </article>`).join('')||'<p class="mu">Belum ada produk.</p>';
+
+  if(html===list._h)return;
+  list._h=html;
+  $('#grid').innerHTML=html;
+}
 ['#q','#cat','#srt'].forEach(s=>$(s).addEventListener('input',list));
+
+// Dialog checkout, promo, galeri detail produk, dan pengiriman pesanan ke WA/Telegram
 let activePromo=null;
-function buyDlg(id){const p=D.products.find(x=>x.id==id);if(!p)return;activePromo=null;open(`<h3>${esc(p.name)}</h3><p class="pr" id="buyPrice">${rp(featurePrice(p))}</p><label>Jumlah <input id="qty" type="number" min="1" max="${Math.min(99,p.stock)}" value="1" inputmode="numeric" style="width:80px;max-width:80px;flex:none"></label><p id="qtyWarning" role="alert" style="display:none;margin:6px 0 10px;color:#ff626d;font-size:13px;font-weight:600">⚠️ Stok hanya tersedia ${p.stock} unit. Kurangi jumlah pembelian agar tidak melebihi stok.</p><input id="by" class="w" placeholder="Nama kamu (opsional)" style="margin:10px 0"><div class="feature-row"><input id="promoInput" placeholder="Kode promo (opsional)" style="flex:1"><button type="button" class="o" id="applyPromo">Pakai kode</button></div><p id="promoMsg" class="tg mu">Masukkan kode promo jika tersedia.</p><div class="row"><button data-ch="whatsapp" data-id="${p.id}">WhatsApp</button><button data-ch="telegram" data-id="${p.id}">Telegram</button></div>`);const qtyEl=$('#qty'),warning=$('#qtyWarning'),contactButtons=$('#mAb').querySelectorAll('[data-ch]');const validateQty=()=>{const n=Number(qtyEl.value),invalid=!Number.isInteger(n)||n<1||n>p.stock;qtyEl.style.borderColor=invalid?'#ff626d':'';qtyEl.style.boxShadow=invalid?'0 0 0 2px rgba(255,70,85,.2)':'';warning.style.display=invalid?'block':'none';contactButtons.forEach(b=>{b.disabled=invalid;b.style.opacity=invalid?'.35':'';b.style.filter=invalid?'grayscale(1)':'';b.style.cursor=invalid?'not-allowed':''});return !invalid};qtyEl.addEventListener('input',validateQty);qtyEl.addEventListener('change',validateQty);validateQty();$('#applyPromo').onclick=()=>{const code=$('#promoInput').value.trim().toUpperCase(),promo=(D.cfg.promos||[]).find(x=>String(x.code||'').toUpperCase()===code&&x.active!==false&&(!x.expires||new Date(x.expires+'T23:59:59')>=new Date()));if(!promo){activePromo=null;$('#promoMsg').textContent='Kode tidak valid atau sudah kedaluwarsa.';return}activePromo=promo;$('#promoMsg').textContent=`Promo ${promo.code} aktif: diskon ${promo.percent||0}%.`;};}
+function buyDlg(id){
+  const p=D.products.find(x=>x.id==id);
+  if(!p)return;
+  activePromo=null;
+  open(`
+    <h3>${esc(p.name)}</h3>
+    <p class="pr" id="buyPrice">${rp(featurePrice(p))}</p>
+    <label>Jumlah <input id="qty" type="number" min="1" max="${Math.min(99,p.stock)}" value="1" style="width:80px"></label>
+    <input id="by" class="w" placeholder="Nama kamu (opsional)" style="margin:10px 0">
+    <div class="feature-row"><input id="promoInput" placeholder="Kode promo (opsional)" style="flex:1"><button type="button" class="o" id="applyPromo">Pakai kode</button></div>
+    <p id="promoMsg" class="tg mu">Masukkan kode promo jika tersedia.</p>
+    <div class="row"><button data-ch="whatsapp" data-id="${p.id}">WhatsApp</button><button data-ch="telegram" data-id="${p.id}">Telegram</button></div>
+  `);
+  $('#applyPromo').onclick=()=>{
+    const code=$('#promoInput').value.trim().toUpperCase();
+    const promo=(D.cfg.promos||[]).find(x=>String(x.code||'').toUpperCase()===code&&x.active!==false&&(!x.expires||new Date(x.expires+'T23:59:59')>=new Date()));
+    if(!promo){
+      activePromo=null;
+      $('#promoMsg').textContent='Kode tidak valid atau sudah kedaluwarsa.';
+      return;
+    }
+    activePromo=promo;
+    $('#promoMsg').textContent=`Promo ${promo.code} aktif: diskon ${promo.percent||0}%.`;
+  };
+}
+
 let gI=0,gL=[];
-function gShow(i){if(!gL.length)return;gI=(i+gL.length)%gL.length;$('#gm').src=gL[gI];document.querySelectorAll('#mAb [data-th]').forEach((x,k)=>x.classList.toggle('on',k===gI));const c=$('#gc');if(c)c.textContent=(gI+1)+'/'+gL.length}
-function detail(id){const p=D.products.find(x=>x.id==id);if(!p)return;gL=(p.images&&p.images.length)?p.images:(p.logo?[p.logo]:[]);gI=0;const m=gL.length>1;
-const gal=gL.length?`<div class="gwrap"><img id="gm" src="${esc(gL[0])}" alt="">${m?`<button type="button" class="gnav gp" data-gp="-1" aria-label="Foto sebelumnya">‹</button><button type="button" class="gnav gn" data-gp="1" aria-label="Foto berikutnya">›</button><span class="gcount" id="gc">1/${gL.length}</span>`:''}</div>${m?`<div class="thumbs">${gL.map((u,k)=>`<img src="${esc(u)}" data-th="${k}" class="${k?'':'on'}" alt="">`).join('')}</div>`:''}`:'<div class="gwrap"><div class="ph gnone">Belum ada foto</div></div>';
-open(`<div class="dtl"><div class="gal">${gal}</div><div class="dinfo"><span class="tg">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p class="pr">${rp(featurePrice(p))} ${featurePrice(p)!==p.price?`<del class="mu">${rp(p.price)}</del> <span class="pill">Flash Sale</span>`:''} <span class="tg">· ${p.stock>0?'Stok '+p.stock:'Habis'}</span></p><p class="desc">${esc(p.description||'Belum ada deskripsi.')}</p><div class="dact"><button class="o wish-d" data-wish="${p.id}">${isWished(p.id)?'♥ Wishlist':'♡ Wishlist'}</button><button data-buy-d="${p.id}" ${p.stock>0?'':'disabled'}>Beli</button><button class="o dclose" data-x>Tutup</button></div>${renderReviews(p.id)}</div></div>`,'wide',1)}
-$('#grid').addEventListener('click',e=>{const t=e.target.closest('[data-buy],[data-det]');if(!t)return;if(t.dataset.det)detail(t.dataset.det);else buyDlg(t.dataset.buy)});
-$('#mAb').addEventListener('click',e=>{const t=e.target;if(t.dataset.th!==undefined)gShow(+t.dataset.th);if(t.dataset.gp)gShow(gI+ +t.dataset.gp);if(t.dataset.buyD)buyDlg(t.dataset.buyD)});
-let tx0=null;$('#mAb').addEventListener('touchstart',e=>{tx0=e.target.closest('.gwrap')?e.touches[0].clientX:null},{passive:true});$('#mAb').addEventListener('touchend',e=>{if(tx0===null||gL.length<2)return;const d=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(d)>40)gShow(gI+(d<0?1:-1))});
-$('#mAb').addEventListener('click',e=>{const ch=e.target.dataset.ch;if(!ch)return;const p=D.products.find(x=>x.id==e.target.dataset.id),qty=parseInt($('#qty').value),c=D.cfg;if(!p)return toast('Produk tidak ditemukan',1);
-if(!(Number.isInteger(qty)&&qty>=1&&qty<=p.stock)){const q=$('#qty'),w=$('#qtyWarning');if(q){q.style.borderColor='#ff626d';q.style.boxShadow='0 0 0 2px rgba(255,70,85,.2)'}if(w){w.textContent=`⚠️ Stok hanya tersedia ${p.stock} unit. Kurangi jumlah pembelian agar tidak melebihi stok.`;w.style.display='block'}return toast('Jumlah melebihi stok yang tersedia',1);}const dest=ch==='whatsapp'?String(c.wa||'').replace(/\D/g,''):String(c.tg||'').replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'');
-if(!dest)return toast('Kontak Owner belum diatur atau tidak valid',1);
-if(ch==='whatsapp'&&!/^\d{8,15}$/.test(dest))return toast('Nomor WhatsApp harus memakai format internasional, contoh 628xxx',1);
-if(ch==='telegram'&&!/^[a-zA-Z0-9_]{5,32}$/.test(dest))return toast('Username Telegram tidak valid',1);
-const id='RY-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase();const basePrice=featurePrice(p),discount=activePromo?Math.round(basePrice*qty*(Math.min(90,Math.max(0,Number(activePromo.percent)||0))/100)):0,total=basePrice*qty-discount;D.orders.push({id,pid:p.id,name:p.name,price:basePrice,qty,ch,buyer:$('#by').value.slice(0,60),status:'Pending',stockDeducted:false,t:Date.now(),promoCode:activePromo?.code||'',discount,total});save();
-const text=`Halo ${c.store}, saya mau order:\nID Pesanan: ${id}\nProduk: ${p.name} (ID ${p.id})\nHarga: ${rp(basePrice)}\nJumlah: ${qty}\n${discount?'Diskon: '+rp(discount)+'\n':''}Total: ${rp(total)}`;
-if(ch==='telegram')navigator.clipboard?.writeText(text).catch(()=>{});window.open(ch==='whatsapp'?`https://wa.me/${dest}?text=${encodeURIComponent(text)}`:`https://t.me/${dest}?text=${encodeURIComponent(text)}`,'_blank','noopener');
-$('#mAb').innerHTML=`<h3>Pesanan ${esc(id)}</h3><p>Lanjutkan chat dengan Owner${ch==='telegram'?' (pesan sudah disalin, tempel di chat)':''}.</p>`+(c.payments.length?'<b>Pembayaran</b>'+c.payments.map(x=>`<p>${esc(x.name)}: ${esc(x.detail)}</p>`).join(''):'')+'<p><button class="o" data-x>Tutup</button></p>';draw()});
+function gShow(i){
+  if(!gL.length)return;
+  gI=(i+gL.length)%gL.length;
+  $('#gm').src=gL[gI];
+  document.querySelectorAll('#mAb [data-th]').forEach((x,k)=>x.classList.toggle('on',k===gI));
+  const c=$('#gc');if(c)c.textContent=(gI+1)+'/'+gL.length;
+}
+function detail(id){
+  const p=D.products.find(x=>x.id==id);
+  if(!p)return;
+  gL=(p.images&&p.images.length)?p.images:(p.logo?[p.logo]:[]);
+  gI=0;
+  const m=gL.length>1;
+  const gal=gL.length
+    ?`<div class="gwrap"><img id="gm" src="${esc(gL[0])}" alt="">${m?`<button type="button" class="gnav gp" data-gp="-1" aria-label="Foto sebelumnya">‹</button><button type="button" class="gnav gn" data-gp="1" aria-label="Foto berikutnya">›</button><span class="gcount" id="gc">1/${gL.length}</span>`:''}</div>${m?`<div class="thumbs">${gL.map((u,k)=>`<img src="${esc(u)}" data-th="${k}" class="${k?'':'on'}" alt="">`).join('')}</div>`:''}`
+    :'<div class="gwrap"><div class="ph gnone">Belum ada foto</div></div>';
+
+  open(`
+    <div class="dtl">
+      <div class="gal">${gal}</div>
+      <div class="dinfo">
+        <span class="tg">${esc(p.category)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p class="pr">${rp(featurePrice(p))} ${featurePrice(p)!==p.price?`<del class="mu">${rp(p.price)}</del> <span class="pill">Flash Sale</span>`:''} <span class="tg">· ${p.stock>0?'Stok '+p.stock:'Habis'}</span></p>
+        <p class="desc">${esc(p.description||'Belum ada deskripsi.')}</p>
+        <div class="dact">
+          <button class="o wish-d" data-wish="${p.id}">${isWished(p.id)?'♥ Wishlist':'♡ Wishlist'}</button>
+          <button data-buy-d="${p.id}" ${p.stock>0?'':'disabled'}>Beli</button>
+          <button class="o dclose" data-x>Tutup</button>
+        </div>
+        ${renderReviews(p.id)}
+      </div>
+    </div>`,'wide',1);
+}
+
+$('#grid').addEventListener('click',e=>{
+  const t=e.target.closest('[data-buy],[data-det]');
+  if(!t)return;
+  if(t.dataset.det)detail(t.dataset.det);
+  else buyDlg(t.dataset.buy);
+});
+$('#mAb').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.th!==undefined)gShow(+t.dataset.th);
+  if(t.dataset.gp)gShow(gI+ +t.dataset.gp);
+  if(t.dataset.buyD)buyDlg(t.dataset.buyD);
+});
+let tx0=null;
+$('#mAb').addEventListener('touchstart',e=>{tx0=e.target.closest('.gwrap')?e.touches[0].clientX:null},{passive:true});
+$('#mAb').addEventListener('touchend',e=>{
+  if(tx0===null||gL.length<2)return;
+  const d=e.changedTouches[0].clientX-tx0;
+  tx0=null;
+  if(Math.abs(d)>40)gShow(gI+(d<0?1:-1));
+});
+
+$('#mAb').addEventListener('click',e=>{
+  const ch=e.target.dataset.ch;
+  if(!ch)return;
+  const p=D.products.find(x=>x.id==e.target.dataset.id),qty=parseInt($('#qty').value),c=D.cfg;
+  if(!p)return toast('Produk tidak ditemukan',1);
+  if(!(qty>=1&&qty<=p.stock))return toast('Jumlah/stok tidak valid',1);
+  const dest=ch==='whatsapp'?String(c.wa||'').replace(/\D/g,''):String(c.tg||'').replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'');
+  if(!dest)return toast('Kontak Owner belum diatur atau tidak valid',1);
+  if(ch==='whatsapp'&&!/^\d{8,15}$/.test(dest))return toast('Nomor WhatsApp harus memakai format internasional, contoh 628xxx',1);
+  if(ch==='telegram'&&!/^[a-zA-Z0-9_]{5,32}$/.test(dest))return toast('Username Telegram tidak valid',1);
+
+  const id='RY-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase();
+  const basePrice=featurePrice(p);
+  const discount=activePromo?Math.round(basePrice*qty*(Math.min(90,Math.max(0,Number(activePromo.percent)||0))/100)):0;
+  const total=basePrice*qty-discount;
+
+  D.orders.push({id,pid:p.id,name:p.name,price:basePrice,qty,ch,buyer:$('#by').value.slice(0,60),status:'Pending',stockDeducted:false,t:Date.now(),promoCode:activePromo?.code||'',discount,total});
+  save();
+
+  const text=`Halo ${c.store}, saya mau order:\nID Pesanan: ${id}\nProduk: ${p.name} (ID ${p.id})\nHarga: ${rp(basePrice)}\nJumlah: ${qty}\n${discount?'Diskon: '+rp(discount)+'\n':''}Total: ${rp(total)}`;
+  if(ch==='telegram')navigator.clipboard?.writeText(text).catch(()=>{});
+  window.open(ch==='whatsapp'?`https://wa.me/${dest}?text=${encodeURIComponent(text)}`:`https://t.me/${dest}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+
+  $('#mAb').innerHTML=`<h3>Pesanan ${esc(id)}</h3><p>Lanjutkan chat dengan Owner${ch==='telegram'?' (pesan sudah disalin, tempel di chat)':''}.</p>`+(c.payments.length?'<b>Pembayaran</b>'+c.payments.map(x=>`<p>${esc(x.name)}: ${esc(x.detail)}</p>`).join(''):'')+'<p><button class="o" data-x>Tutup</button></p>';
+  draw();
+});
+
+// Customer service, komunitas, dan pengaturan efek suara
 const lk=(n,u)=>{const href=safeUrl(u,['https:']);return href?`<p><a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${n}</a></p>`:''};
-$('#bCs').onclick=()=>{const c=D.cfg;open('<h3>Customer Service</h3>'+(lk('WhatsApp CS',c.csWa&&'https://wa.me/'+c.csWa.replace(/\D/g,''))+lk('Telegram CS',c.csTg&&'https://t.me/'+c.csTg.replace('@',''))+lk('Discord CS',c.csDiscord)||'<p class="mu">Belum diatur.</p>'))};
-$('#bCm').onclick=()=>{const m=D.cfg.comm;open('<h3>Komunitas</h3>'+(lk('Channel WhatsApp',m.wa)+lk('Channel Telegram',m.tg)+lk('Server Discord',m.discord)+lk('TikTok',m.tiktok)||'<p class="mu">Belum diatur.</p>'))};
-$('#bSn').onclick=()=>{open(`<h3>Efek suara</h3><label><input type="checkbox" id="fo" ${fx.on?'checked':''}> Aktif</label><p><input id="fv" type="range" min="0" max="1" step=".05" value="${fx.vol}"></p>`);const sv=()=>localStorage.setItem('reyyfx',JSON.stringify(fx));$('#fo').onchange=e=>{fx.on=e.target.checked;sv()};$('#fv').oninput=e=>{fx.vol=+e.target.value;sv()}};
-/* ===== MUSIK: Audius streaming + playlist favorit ===== */
-const au=$('#au');let T=[],ti=0,audiusMode=false,currentTrack=null,lastSearchResults=[];
+$('#bCs').onclick=()=>{
+  const c=D.cfg;
+  open('<h3>Customer Service</h3>'+(lk('WhatsApp CS',c.csWa&&'https://wa.me/'+c.csWa.replace(/\D/g,''))+lk('Telegram CS',c.csTg&&'https://t.me/'+c.csTg.replace('@',''))+lk('Discord CS',c.csDiscord)||'<p class="mu">Belum diatur.</p>'));
+};
+const commLink=(v,kind)=>{
+  v=String(v||'').trim();
+  if(!v)return'';
+  const bare=v.replace(/^@/,'');
+  if((v[0]==='@'||!/[./:]/.test(bare))&&(kind==='tiktok'||kind==='tg')){
+    const u=bare.replace(/[^\w.]/g,'');
+    if(!u)return'';
+    return kind==='tiktok'?'https://www.tiktok.com/@'+u:'https://t.me/'+u;
+  }
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v.replace(/^\/+/,'');
+  return safeUrl(v,['https:']);
+};
+$('#bCm').onclick=()=>{
+  const m=D.cfg.comm,items=[['Channel WhatsApp',commLink(m.wa,'wa')],['Channel Telegram',commLink(m.tg,'tg')],['Server Discord',commLink(m.discord,'discord')],['TikTok',commLink(m.tiktok,'tiktok')]].filter(x=>x[1]);
+  open('<h3>Komunitas</h3>'+(items.length?`<div class="comm-grid">${items.map(x=>`<a class="btn comm-btn" href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${x[0]}</a>`).join('')}</div>`:'<p class="mu">Belum diatur.</p>'));
+};
+$('#bSn').onclick=()=>{
+  open(`<h3>Efek suara</h3><label><input type="checkbox" id="fo" ${fx.on?'checked':''}> Aktif</label><p><input id="fv" type="range" min="0" max="1" step=".05" value="${fx.vol}"></p>`);
+  const sv=()=>localStorage.setItem('reyyfx',JSON.stringify(fx));
+  $('#fo').onchange=e=>{fx.on=e.target.checked;sv()};
+  $('#fv').oninput=e=>{fx.vol=+e.target.value;sv()};
+};
+
+// Pemutar musik: lagu lokal/manual + pencarian & streaming Audius + favorit
+const au=$('#au');
+let T=[],ti=0,audiusMode=false,currentTrack=null,lastSearchResults=[];
 const fm=s=>!Number.isFinite(s)||s<0?'00:00':String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 const coverOf=t=>t?safeUrl(t.cover||t.artwork?.['150x150']||t.artwork?.['480x480']||t.artwork?.['1000x1000']||'',['https:','http:']):'';
-let coverRequest=0;
 function setCover(t){
- const im=$('#cvImg'),u=coverOf(t);if(!im)return;const request=++coverRequest;
- if(!u){im.hidden=true;im.removeAttribute('src');return}
- if(im.src===u&&!im.hidden)return;
- const probe=new Image();probe.onload=()=>{if(request!==coverRequest)return;im.src=u;im.hidden=false};
- probe.onerror=()=>{if(request===coverRequest&&!im.src)im.hidden=true};probe.src=u;
+  const im=$('#cvImg'),u=coverOf(t);
+  if(!im)return;
+  if(u){im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true};im.src=u}
+  else{im.hidden=true;im.removeAttribute('src')}
 }
 const favRead=()=>{try{return JSON.parse(localStorage.getItem('reyyMusicFav')||'[]')}catch{return[]}};
 const favWrite=a=>localStorage.setItem('reyyMusicFav',JSON.stringify(a));
 const iconPlay='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9z"/></svg>';
-const iconPause='<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 const iconHeart='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10A4.5 4.5 0 0 1 12 6.3a4.5 4.5 0 0 1 8.5 2.5Z"/></svg>';
-function music(){T=Array.isArray(D.cfg.music)?D.cfg.music:[];$('#pl').style.display=D.cfg.musicOn?'':'none';if(!D.cfg.musicOn){au.pause();return}if(T.length&&!audiusMode&&!au.src){ti=0;const src=safeUrl(T[0].url,['https:','http:']);if(src){au.src=src;setTrackLabel(T[0])}}}
-function setTrackLabel(track){$('#tt').textContent=track.title||'Tanpa judul';$('#ta').textContent=track.artist||'';setCover(track);$('#tc').textContent='00:00';$('#td').textContent=fm(Number(track.duration)||0);$('#pg').value=0}
-function playLocal(i){if(!T.length)return;ti=(i+T.length)%T.length;audiusMode=false;const src=safeUrl(T[ti].url,['https:','http:']);if(!src){toast('URL musik harus berupa link HTTP/HTTPS',1);return}currentTrack=T[ti];au.pause();au.src=src;au.load();setTrackLabel(T[ti]);au.play().catch(()=>toast('Musik tidak dapat diputar. Periksa URL atau izin browser.',1))}
-function go(i){if(audiusMode&&lastSearchResults.length){const idx=(i+lastSearchResults.length)%lastSearchResults.length;playAudius(lastSearchResults[idx]);return}playLocal(i)}
-function streamUrl(track){const key=(D.cfg.audiusKey||'').trim(),params=new URLSearchParams({app_name:'ReyyStore'});if(key)params.set('api_key',key);return 'https://api.audius.co/v1/tracks/'+encodeURIComponent(track.id)+'/stream?'+params.toString()}
-function playAudius(track){if(!track||!track.id)return;currentTrack=track;audiusMode=true;T=[];au.pause();au.src=streamUrl(track);au.load();setTrackLabel({title:track.title,artist:track.artist||track.user?.name||'Audius',cover:coverOf(track),duration:track.duration});au.play().catch(()=>toast('Streaming gagal dimulai. Coba lagi atau periksa koneksi.',1))}
+
+function music(){
+  T=Array.isArray(D.cfg.music)?D.cfg.music:[];
+  $('#pl').style.display=D.cfg.musicOn?'':'none';
+  if(!D.cfg.musicOn){au.pause();return}
+  if(T.length&&!audiusMode&&!au.src){
+    ti=0;
+    const src=safeUrl(T[0].url,['https:','http:']);
+    if(src){au.src=src;setTrackLabel(T[0])}
+  }
+}
+function setTrackLabel(track){
+  $('#tt').textContent=track.title||'Tanpa judul';
+  $('#ta').textContent=track.artist||'';
+  setCover(track);
+  $('#tc').textContent='00:00';
+  $('#td').textContent=fm(Number(track.duration)||0);
+  $('#pg').value=0;
+}
+function playLocal(i){
+  if(!T.length)return;
+  ti=(i+T.length)%T.length;
+  audiusMode=false;
+  const src=safeUrl(T[ti].url,['https:','http:']);
+  if(!src){toast('URL musik harus berupa link HTTP/HTTPS',1);return}
+  currentTrack=T[ti];
+  au.pause();au.src=src;au.load();
+  setTrackLabel(T[ti]);
+  au.play().catch(()=>toast('Musik tidak dapat diputar. Periksa URL atau izin browser.',1));
+}
+function go(i){
+  if(audiusMode&&lastSearchResults.length){
+    const idx=(i+lastSearchResults.length)%lastSearchResults.length;
+    playAudius(lastSearchResults[idx]);
+    return;
+  }
+  playLocal(i);
+}
+function streamUrl(track){
+  const key=(D.cfg.audiusKey||'').trim(),params=new URLSearchParams({app_name:'ReyyStore'});
+  if(key)params.set('api_key',key);
+  return 'https://api.audius.co/v1/tracks/'+encodeURIComponent(track.id)+'/stream?'+params.toString();
+}
+function playAudius(track){
+  if(!track||!track.id)return;
+  currentTrack=track;audiusMode=true;T=[];
+  au.pause();au.src=streamUrl(track);au.load();
+  setTrackLabel({title:track.title,artist:track.artist||track.user?.name||'Audius',cover:coverOf(track),duration:track.duration});
+  au.play().catch(()=>toast('Streaming gagal dimulai. Coba lagi atau periksa koneksi.',1));
+}
 function trackFromFavorite(f){return{id:f.id,title:f.title,artist:f.artist||'Audius',cover:f.cover||'',duration:f.duration}}
+
 function renderMusicResults(items){
- lastSearchResults=items;const box=$('#musicResults');if(!items.length){box.innerHTML='<div class="fav-empty mu">Belum ada lagu di daftar ini.</div>';return}
- box.innerHTML=items.map(t=>`<div class="music-result"><div class="meta"><b>${esc(t.title||'Tanpa judul')}</b><small class="mu">${esc(t.artist||t.user?.name||'Artis Audius')}</small></div><button type="button" aria-label="Putar lagu" data-play-track="${esc(t.id)}">${iconPlay}</button><button type="button" class="o" aria-label="Tambah atau hapus favorit" data-fav-track="${esc(t.id)}">${favRead().some(f=>String(f.id)===String(t.id))?'<span style="color:#ff9eb8">♥</span>':iconHeart}</button></div>`).join('');
- box.querySelectorAll('[data-play-track]').forEach(b=>b.onclick=()=>{const t=items.find(x=>String(x.id)===b.dataset.playTrack);if(t)playAudius(t)});
- box.querySelectorAll('[data-fav-track]').forEach(b=>b.onclick=()=>{const t=items.find(x=>String(x.id)===b.dataset.favTrack);if(!t)return;let f=favRead();if(f.some(x=>String(x.id)===String(t.id)))f=f.filter(x=>String(x.id)!==String(t.id));else f.unshift({id:t.id,title:t.title,artist:t.artist||t.user?.name||'Audius',cover:coverOf(t),duration:t.duration});favWrite(f);renderMusicResults(items)});
+  lastSearchResults=items;
+  const box=$('#musicResults');
+  if(!items.length){box.innerHTML='<div class="fav-empty mu">Belum ada lagu di daftar ini.</div>';return}
+  box.innerHTML=items.map(t=>`
+    <div class="music-result">
+      <div class="meta"><b>${esc(t.title||'Tanpa judul')}</b><small class="mu">${esc(t.artist||t.user?.name||'Artis Audius')}</small></div>
+      <button type="button" aria-label="Putar lagu" data-play-track="${esc(t.id)}">${iconPlay}</button>
+      <button type="button" class="o" aria-label="Tambah atau hapus favorit" data-fav-track="${esc(t.id)}">${favRead().some(f=>String(f.id)===String(t.id))?'<span style="color:#ff9eb8">♥</span>':iconHeart}</button>
+    </div>`).join('');
+  box.querySelectorAll('[data-play-track]').forEach(b=>b.onclick=()=>{
+    const t=items.find(x=>String(x.id)===b.dataset.playTrack);
+    if(t)playAudius(t);
+  });
+  box.querySelectorAll('[data-fav-track]').forEach(b=>b.onclick=()=>{
+    const t=items.find(x=>String(x.id)===b.dataset.favTrack);
+    if(!t)return;
+    let f=favRead();
+    if(f.some(x=>String(x.id)===String(t.id)))f=f.filter(x=>String(x.id)!==String(t.id));
+    else f.unshift({id:t.id,title:t.title,artist:t.artist||t.user?.name||'Audius',cover:coverOf(t),duration:t.duration});
+    favWrite(f);
+    renderMusicResults(items);
+  });
 }
+
 async function searchAudius(){
- const q=$('#musicSearch').value.trim();if(!q)return toast('Masukkan judul lagu atau nama artis',1);
- $('#musicResults').innerHTML='<p class="mu">Mencari lagu…</p>';
- try{const key=(D.cfg.audiusKey||'').trim(),params=new URLSearchParams({query:q,limit:'25',app_name:'ReyyStore'});if(key)params.set('api_key',key);
- const r=await fetch('https://api.audius.co/v1/tracks/search?'+params.toString());if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();renderMusicResults((j.data||[]).map(t=>({...t,artist:t.user?.name||'Audius'})));
- }catch(e){$('#musicResults').innerHTML='<p class="mu">Pencarian gagal. Periksa koneksi atau API Key Audius.</p>';toast('Tidak dapat mengambil katalog musik',1)}
+  const q=$('#musicSearch').value.trim();
+  if(!q)return toast('Masukkan judul lagu atau nama artis',1);
+  $('#musicResults').innerHTML='<p class="mu">Mencari lagu…</p>';
+  try{
+    const key=(D.cfg.audiusKey||'').trim(),params=new URLSearchParams({query:q,limit:'25',app_name:'ReyyStore'});
+    if(key)params.set('api_key',key);
+    const r=await fetch('https://api.audius.co/v1/tracks/search?'+params.toString());
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const j=await r.json();
+    renderMusicResults((j.data||[]).map(t=>({...t,artist:t.user?.name||'Audius'})));
+  }catch{
+    $('#musicResults').innerHTML='<p class="mu">Pencarian gagal. Periksa koneksi atau API Key Audius.</p>';
+    toast('Tidak dapat mengambil katalog musik',1);
+  }
 }
-function showMusicFavorites(){renderMusicResults(favRead().map(trackFromFavorite));$('#musicTabSearch').classList.remove('active');$('#musicTabFav').classList.add('active')}
-function showMusicSearch(){lastSearchResults=[];$('#musicTabSearch').classList.add('active');$('#musicTabFav').classList.remove('active');$('#musicResults').innerHTML='<p class="mu">Cari lagu atau artis dari katalog Audius.</p>'}
-function openMusicModal(tab='search'){$('#musicModal').classList.add('on');if(tab==='fav')showMusicFavorites();else showMusicSearch()}
+
+function showMusicFavorites(){
+  renderMusicResults(favRead().map(trackFromFavorite));
+  $('#musicTabSearch').classList.remove('active');
+  $('#musicTabFav').classList.add('active');
+}
+function showMusicSearch(){
+  lastSearchResults=[];
+  $('#musicTabSearch').classList.add('active');
+  $('#musicTabFav').classList.remove('active');
+  $('#musicResults').innerHTML='<p class="mu">Cari lagu atau artis dari katalog Audius.</p>';
+}
+function openMusicModal(tab='search'){
+  $('#musicModal').classList.add('on');
+  if(tab==='fav')showMusicFavorites();
+  else showMusicSearch();
+}
 $('#favListOpen').onclick=()=>openMusicModal('fav');
 $('#musicClose').onclick=()=>$('#musicModal').classList.remove('on');
 $('#musicModal').onclick=e=>{if(e.target.id==='musicModal')$('#musicModal').classList.remove('on')};
-$('#musicSearchBtn').onclick=()=>{showMusicSearch();searchAudius()};$('#musicSearch').onkeydown=e=>{if(e.key==='Enter'){showMusicSearch();searchAudius()}};
-$('#musicTabSearch').onclick=showMusicSearch;$('#musicTabFav').onclick=showMusicFavorites;
+$('#musicSearchBtn').onclick=()=>{showMusicSearch();searchAudius()};
+$('#musicSearch').onkeydown=e=>{if(e.key==='Enter'){showMusicSearch();searchAudius()}};
+$('#musicTabSearch').onclick=showMusicSearch;
+$('#musicTabFav').onclick=showMusicFavorites;
 $('#pp').onclick=()=>{if(au.paused)au.play().catch(()=>toast('Browser memblokir pemutaran',1));else au.pause()};
-$('#nx').onclick=()=>go(ti+1);$('#pv').onclick=()=>go(ti-1);
+$('#nx').onclick=()=>go(ti+1);
+$('#pv').onclick=()=>go(ti-1);
+
 au.onplay=()=>{$('#pl').classList.add('play');$('#playIcon').innerHTML='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';$('#pp').setAttribute('aria-label','Jeda musik')};
 au.onpause=()=>{$('#pl').classList.remove('play');$('#playIcon').innerHTML='<path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9z"/>';$('#pp').setAttribute('aria-label','Putar musik')};
 au.onerror=()=>{if(currentTrack)toast('Sumber audio gagal dimuat. Coba lagu lain atau periksa jaringan.',1)};
-au.onwaiting=()=>$('#pl').classList.add('loading');au.onplaying=au.oncanplay=()=>$('#pl').classList.remove('loading');
-au.onended=()=>{if(audiusMode&&lastSearchResults.length>1){const idx=lastSearchResults.findIndex(x=>String(x.id)===String(currentTrack?.id));const next=idx>=0?(idx+1)%lastSearchResults.length:0;playAudius(lastSearchResults[next])}else if(!audiusMode&&T.length>1){playLocal(ti+1)}};
+au.onwaiting=()=>$('#pl').classList.add('loading');
+au.onplaying=au.oncanplay=()=>$('#pl').classList.remove('loading');
+au.onended=()=>{
+  if(audiusMode&&lastSearchResults.length){
+    const idx=lastSearchResults.findIndex(x=>String(x.id)===String(currentTrack?.id));
+    if(idx>=0&&idx+1<lastSearchResults.length)playAudius(lastSearchResults[idx+1]);
+  }else if(!audiusMode){
+    playLocal(ti+1);
+  }
+};
 const trackDur=()=>Number.isFinite(au.duration)&&au.duration>0?au.duration:(Number(currentTrack?.duration)||0);
 au.ontimeupdate=()=>{const d=trackDur();$('#pg').value=d?au.currentTime/d*100:0;$('#tc').textContent=fm(au.currentTime);$('#td').textContent=fm(d)};
 au.ondurationchange=au.onloadedmetadata=()=>{$('#td').textContent=fm(trackDur())};
 $('#pg').oninput=e=>{const d=trackDur();if(d&&Number.isFinite(au.duration))au.currentTime=e.target.value/100*d;$('#tc').textContent=fm(e.target.value/100*d)};
 au.volume=1;
-/* ===== PANEL OWNER (buka dengan menambah #owner di URL) ===== */
-async function H(s){try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('reyy'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const c of 'reyy'+s)h=(h*33)^c.charCodeAt(0);return'f'+(h>>>0)}}
-const ST=['Pending','Menunggu pembayaran','Sudah dibayar','Diproses','Selesai','Dibatalkan'],PB=h=>$('#pnb').innerHTML=h;
-function leaveOwner(){delete sessionStorage.reyyOwn;$('#mA').classList.remove('on');$('#pn').classList.remove('on');$('#pnb').innerHTML='';try{history.replaceState(null,'',location.pathname+location.search)}catch{}if(location.hash==='#owner'){try{location.hash=''}catch{}}draw();window.scrollTo({top:0,behavior:'smooth'})}
-function gate(){if(location.hash!=='#owner'){$('#pn').classList.remove('on');return}$('#pn').classList.add('on');if(sessionStorage.reyyOwn)return panel('home');
-PB(`<div class="owner-login"><div class="logo">Reyy Store · Owner</div><h2>${D.hash?'Masuk Dashboard Owner':'Buat Password Owner'}</h2><p class="mu">Masukkan password Owner untuk melanjutkan.</p><div class="pass-wrap"><input id="pw" type="password" autocomplete="current-password" placeholder="Password Owner (min. 8 karakter)"><button class="o eye-btn" type="button" id="pwEye">◉</button></div><div class="owner-actions"><button id="go">${D.hash?'Masuk Dashboard':'Simpan Password'}</button><button class="o" id="bk">← Kembali ke Katalog</button></div></div>`);
-$('#bk').onclick=leaveOwner;
-$('#pwEye').onclick=()=>{const f=$('#pw');f.type=f.type==='password'?'text':'password';$('#pwEye').textContent=f.type==='password'?'◉':'◎'};
-$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
-$('#go').onclick=async()=>{const p=$('#pw').value;if(!D.hash){if(p.length<8)return toast('Minimal 8 karakter',1);D.hash=await H(p);save()}else if(await H(p)!==D.hash)return toast('Password salah',1);sessionStorage.reyyOwn=1;panel('home')}}
-function bar(){return`<header class="glass row" style="padding:12px 18px;justify-content:space-between"><div class="logo">${esc(D.cfg.store)} · Owner</div><div class="row">${[['home','Ringkasan'],['orders','Pesanan'],['prod','Produk'],['ban','Banner'],['set','Pengaturan'],['promo','Promo & Flash Sale'],['reviews','Ulasan'],['notice','Kelola Notifikasi'],['bak','Backup']].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('')}<button class="d" id="lo">Keluar</button></div></header><div id="pv2"></div>`}
-function panel(t){PB(bar());$('#pnb').onclick=e=>{if(e.target.dataset.t)panel(e.target.dataset.t)};$('#lo').onclick=async()=>{if(await glassConfirm('Keluar dari panel Owner?'))leaveOwner()};const V=h=>$('#pv2').innerHTML=h;
-if(t==='home'){const o=D.orders,rev=o.filter(x=>['Sudah dibayar','Diproses','Selesai'].includes(x.status)).reduce((a,x)=>a+(x.total??x.price*x.qty),0);V(`<div class="grid">${[['Produk',D.products.length],['Pesanan',o.length],['Pending',o.filter(x=>x.status==='Pending'||x.status==='Menunggu pembayaran').length],['Berhasil',o.filter(x=>x.status==='Selesai').length],['Pendapatan',rp(rev)]].map(x=>`<div class="glass b"><span class="mu">${x[0]}</span><h2>${x[1]}</h2></div>`).join('')}</div><div class="glass sc" style="padding:14px;margin-top:14px"><h3>Aktivitas terbaru</h3><table>${o.slice(-6).reverse().map(x=>`<tr><td>${esc(x.id)}<td>${esc(x.name)}<td>${x.status}`).join('')||'<tr><td class="mu">Belum ada'}</table></div>`)}
-if(t==='orders'){const q=window._q||'';const o=D.orders.filter(x=>(x.id+x.name).toLowerCase().includes(q.toLowerCase())).slice().reverse();V(`<div class="glass" style="padding:14px;margin-top:14px"><p><input id="sq" placeholder="Cari ID / produk" value="${esc(q)}"> <button id="sb">Cari</button></p><div class="sc"><table><tr><th>ID<th>Produk<th>Total<th>Via<th>Pembeli<th>Status${o.map(x=>`<tr><td>${esc(x.id)}<td>${esc(x.name)} ×${x.qty}<td>${rp(x.total??x.price*x.qty)}<td>${x.ch}<td>${esc(x.buyer)}<td><select data-o="${x.id}">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}`).join('')}</select>`).join('')}</table></div></div>`);
-$('#sb').onclick=()=>{window._q=$('#sq').value;panel('orders')};$('#pv2').onchange=e=>{const id=e.target.dataset.o;if(!id)return;const x=D.orders.find(y=>y.id===id);if(!x)return;const s=e.target.value,p=D.products.find(y=>y.id===x.pid),needsStock=['Sudah dibayar','Diproses','Selesai'].includes(s);
-if(needsStock&&!x.stockDeducted){if(!p||p.stock<x.qty){toast('Stok tidak cukup untuk mengonfirmasi pesanan ini',1);e.target.value=x.status;return}p.stock-=x.qty;x.stockDeducted=true}
-if(s==='Dibatalkan'&&x.stockDeducted){if(p)p.stock+=x.qty;x.stockDeducted=false}
-x.status=s;if(s==='Selesai'&&!x.pointsAwarded&&x.buyer){const pts=Math.max(1,Math.floor((x.total??x.price*x.qty)/10000));D.memberPoints[x.buyer]=(Number(D.memberPoints[x.buyer])||0)+pts;x.pointsAwarded=true}save();draw();panel('orders');toast('Status diperbarui')}}
-if(t==='prod'){V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button><div class="sc"><table><tr><th>Produk<th>Harga<th>Stok<th>Status<th>${D.products.map(x=>`<tr><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td><button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`).join('')}</table></div></div>`);
-$('#np').onclick=()=>pform();$('#pv2').onclick=e=>{if(e.target.dataset.e)pform(D.products.find(x=>x.id==e.target.dataset.e));if(e.target.dataset.d){const id=e.target.dataset.d;glassConfirm('Hapus produk ini?').then(ok=>{if(ok){D.products=D.products.filter(x=>x.id!=id);save();draw();panel('prod')}})}}}
-if(t==='ban')bform(V);
-if(t==='set')sform(V);
-if(t==='promo'){const ps=D.cfg.promos||[],f=D.cfg.flashSale||{};V(`<div class="glass feature-panel"><h3>⚡ Flash Sale</h3><label><input type="checkbox" id="fsActive" ${f.active?'checked':''}> Aktifkan Flash Sale</label><p><input id="fsPercent" type="number" min="1" max="90" class="w" value="${Number(f.percent)||10}" placeholder="Diskon persen"></p><p><input id="fsEnd" type="date" class="w" value="${esc(f.end||'')}"></p><button id="saveFlash">Simpan Flash Sale</button><hr><h3>🎟️ Kode Promo</h3><div class="feature-row"><input id="newPromoCode" placeholder="KODE" style="flex:1"><input id="newPromoPercent" type="number" min="1" max="90" placeholder="Diskon %" style="width:100px"><input id="newPromoEnd" type="date"></div><button id="addPromo" style="margin-top:8px">Tambah kode promo</button>${ps.map((x,i)=>`<div class="notice-item feature-row"><div style="flex:1"><b>${esc(x.code)}</b><div class="tg">Diskon ${Number(x.percent)||0}% · ${x.expires?esc(x.expires):'Tanpa batas'}</div></div><button class="o" data-promo-toggle="${i}">${x.active===false?'Aktifkan':'Nonaktifkan'}</button><button class="d" data-promo-del="${i}">Hapus</button></div>`).join('')||'<p class="mu">Belum ada kode promo.</p>'}</div>`);$('#saveFlash').onclick=()=>{D.cfg.flashSale={active:$('#fsActive').checked,percent:Math.min(90,Math.max(1,Number($('#fsPercent').value)||10)),end:$('#fsEnd').value};save();draw();panel('promo');toast('Flash Sale disimpan')};$('#addPromo').onclick=()=>{const code=$('#newPromoCode').value.trim().toUpperCase(),percent=Math.min(90,Math.max(1,Number($('#newPromoPercent').value)||0));if(!code||!percent)return toast('Kode dan diskon wajib diisi',1);if(ps.some(x=>x.code===code))return toast('Kode sudah ada',1);ps.push({code,percent,expires:$('#newPromoEnd').value,active:true});D.cfg.promos=ps;save();panel('promo');toast('Kode promo dibuat')};$('#pv2').onclick=e=>{if(e.target.dataset.promoToggle!==undefined){const x=ps[Number(e.target.dataset.promoToggle)];if(x){x.active=x.active===false;save();panel('promo')}}if(e.target.dataset.promoDel!==undefined){ps.splice(Number(e.target.dataset.promoDel),1);save();panel('promo')}}}
-const NTYPES=[{value:'Info',label:'Info'},{value:'Promo',label:'Promo'},{value:'Penting',label:'Penting'}];
-if(t==='notice'){const ns=D.cfg.notices=D.cfg.notices||[];V(`<div class="glass feature-panel"><h3>🔔 Kelola Notifikasi</h3><p class="mu tg">Pengumuman ini akan tampil di menu Notifikasi pelanggan di website.</p><button id="noticeAdd">＋ Buat notifikasi</button>${ns.slice().reverse().map((n,i)=>`<div class="notice-item"><div class="feature-row"><div style="flex:1"><b>${esc(n.title)}</b><div class="tg">${esc(n.type||'Info')} · ${n.active===false?'Nonaktif':'Aktif'} · ${n.created?new Date(n.created).toLocaleString('id-ID'):''}</div></div><button class="o" data-notice-edit="${ns.length-1-i}">Edit</button><button class="o" data-notice-toggle="${ns.length-1-i}">${n.active===false?'Aktifkan':'Nonaktifkan'}</button><button class="d" data-notice-del="${ns.length-1-i}">Hapus</button></div><p>${esc(n.body)}</p></div>`).join('')||'<p class="mu">Belum ada notifikasi.</p>'}<hr><h3>📲 Push notification ke HP</h3><p class="tg mu">Belum aktif. Push notification memerlukan HTTPS, service worker, izin dari pelanggan, serta konfigurasi Firebase Cloud Messaging (VAPID dan pengiriman pesan dari server).</p></div>`);const editNotice=i=>{const n=ns[i]||{};open(`<h3>${i===null?'Buat':'Edit'} notifikasi</h3><p><input id="noticeTitle" class="w" maxlength="90" placeholder="Judul pengumuman" value="${esc(n.title||'')}"></p><div style="margin:10px 0">${gSel('noticeType',NTYPES,n.type||'Info')}</div><p><textarea id="noticeBody" maxlength="500" placeholder="Tulis isi pengumuman...">${esc(n.body||'')}</textarea></p><button id="noticeSave">Simpan notifikasi</button>`);setupGlassSelect('noticeTypeBox','noticeType',NTYPES);$('#noticeSave').onclick=()=>{const title=$('#noticeTitle').value.trim(),body=$('#noticeBody').value.trim();if(!title||!body)return toast('Judul dan isi wajib diisi',1);const item={id:n.id||('NT-'+Date.now()),title,body,type:$('#noticeType').value,active:n.active!==false,created:n.created||Date.now()};if(i===null)ns.push(item);else ns[i]=item;D.cfg.notices=ns;save();$('#mA').classList.remove('on');panel('notice');toast('Notifikasi tersimpan')}};$('#noticeAdd').onclick=()=>editNotice(null);$('#pv2').onclick=e=>{const d=e.target.dataset;if(d.noticeEdit!==undefined)editNotice(Number(d.noticeEdit));if(d.noticeToggle!==undefined){const n=ns[Number(d.noticeToggle)];if(n){n.active=n.active===false;save();panel('notice')}}if(d.noticeDel!==undefined){ns.splice(Number(d.noticeDel),1);save();panel('notice')}}}
-if(t==='reviews'){const rs=D.reviews||[];V(`<div class="glass feature-panel"><h3>Moderasi ulasan</h3>${rs.slice().reverse().map((r,i)=>`<div class="review-item"><b>${esc(r.name||'Pelanggan')}</b> · ${'★'.repeat(Number(r.rating)||5)}<p>${esc(r.text)}</p><small class="mu">Produk: ${esc(D.products.find(p=>String(p.id)===String(r.pid))?.name||'Produk dihapus')}</small><div class="feature-row" style="margin-top:8px"><span class="pill">${r.approved?'Tayang':'Menunggu'}</span><button data-review-approve="${esc(r.id)}">${r.approved?'Sembunyikan':'Setujui'}</button><button class="d" data-review-delete="${esc(r.id)}">Hapus</button></div></div>`).join('')||'<p class="mu">Belum ada ulasan.</p>'}</div>`);$('#pv2').onclick=e=>{const a=e.target.dataset;if(a.reviewApprove){const r=rs.find(x=>String(x.id)===a.reviewApprove);if(r)r.approved=!r.approved;save();panel('reviews')}if(a.reviewDelete){D.reviews=rs.filter(x=>String(x.id)!==a.reviewDelete);save();panel('reviews')}}}
-if(t==='bak'){V('<div class="glass backup-panel"><button class="backup-action" id="ex">Unduh backup</button><label class="backup-action backup-restore" for="im">Pulihkan backup<input type="file" id="im" accept=".json,application/json"></label><p class="backup-hint">Simpan file backup dengan aman. Pemulihan akan mengganti data toko saat ini.</p></div>');$('#ex').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.href=u;a.download='reyy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('#im').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!await glassConfirm('Pulihkan backup ini? Data toko saat ini akan diganti.')){e.target.value='';return}const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.products||!x.cfg||!Array.isArray(x.products))throw 0;D=x;save();draw();panel('bak');toast('Backup berhasil dipulihkan')}catch{toast('File backup tidak valid',1)}e.target.value=''};r.onerror=()=>{toast('File tidak dapat dibaca',1);e.target.value=''};r.readAsText(file)}}}
-function bform(V){const L=D.cfg.banners=D.cfg.banners||[];
-V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="nb">Tambah banner</button><p class="tg mu">Banner berganti otomatis dan bisa digeser dengan panah. Tanpa banner, tampil banner bawaan.</p>${L.map(b=>`<div class="brow">${b.image?`<img src="${esc(b.image)}" class="bth" alt="">`:'<div class="bth ph"></div>'}<div class="meta"><b>${esc(b.title||'(tanpa judul)')}</b><small class="mu">${esc(b.text||'')}</small></div><button data-be="${b.id}">Edit</button><button class="d" data-bd="${b.id}">Hapus</button></div>`).join('')}</div>`);
-$('#nb').onclick=()=>bnform();
-$('#pv2').onclick=e=>{const d=e.target.dataset;if(d.be)bnform(L.find(x=>x.id==d.be));if(d.bd)glassConfirm('Hapus banner ini?').then(ok=>{if(ok){D.cfg.banners=L.filter(x=>x.id!=d.bd);save();draw();panel('ban')}})}}
-function bnform(b){b=b||{};const m=document.createElement('div');m.className='modal on';m.style.zIndex=70;m.innerHTML=`<div class="glass"><h3>${b.id?'Edit':'Tambah'} banner</h3><p><input id="b_tag" class="w" placeholder="Label kecil (mis. Koleksi baru)" value="${esc(b.tag||'')}"></p><p><input id="b_title" class="w" placeholder="Judul" value="${esc(b.title||'')}"></p><p><textarea id="b_text" placeholder="Teks singkat">${esc(b.text||'')}</textarea></p><p><input id="b_url" class="w" placeholder="URL gambar (opsional)" value="${b.image&&!b.image.startsWith('data:')?esc(b.image):''}"></p><p><input type="file" id="b_file" accept="image/*"></p><p class="row"><button id="bs">Simpan</button><button class="o" id="bc">Batal</button></p></div>`;document.body.appendChild(m);
-let data=b.image||'';$('#b_file').onchange=async e=>{const f=e.target.files[0];if(f)try{data=await imgFile(f,1600);$('#b_url').value=''}catch{toast('File harus berupa gambar',1)}};
-$('#bc').onclick=()=>m.remove();$('#bs').onclick=()=>{const o={id:b.id||Date.now(),tag:$('#b_tag').value.trim().slice(0,40),title:$('#b_title').value.trim().slice(0,90),text:$('#b_text').value.trim().slice(0,220),image:$('#b_url').value.trim()||data};if(!o.title&&!o.image)return toast('Isi judul atau gambar',1);const L=D.cfg.banners;if(b.id)L[L.findIndex(x=>x.id===b.id)]=o;else L.push(o);save();m.remove();draw();panel('ban');toast('Banner tersimpan')}}
-function pform(p){p=p||{};const m=document.createElement('div');m.className='modal on';m.style.zIndex=70;m.innerHTML=`<div class="glass"><h3>${p.id?'Edit':'Tambah'} produk</h3>${[['name','Nama'],['category','Kategori'],['price','Harga','number'],['stock','Stok','number']].map(f=>`<p><input id="f_${f[0]}" type="${f[2]||'text'}" placeholder="${f[1]}" value="${esc(p[f[0]]??'')}" class="w"></p>`).join('')}<p><textarea id="f_description" placeholder="Deskripsi">${esc(p.description||'')}</textarea></p><h4 class="fh">Logo produk</h4><p class="fs">Tampil di katalog saja.</p><p><input id="f_logourl" placeholder="URL logo (atau pilih file di bawah)" class="w" value="${esc(p.logo&&!p.logo.startsWith('data:')?p.logo:'')}"></p><p><input type="file" id="f_logofile" accept="image/*"></p><div id="f_logoprev" class="lgprev"></div><h4 class="fh">Foto produk</h4><p class="fs">Tampil di halaman Detail. Bisa lebih dari 1.</p><p class="row"><input id="f_url" placeholder="URL foto" class="g"><button type="button" class="o" id="f_addurl">Tambah</button></p><p><input type="file" id="f_file" accept="image/*" multiple></p><div id="f_prev" class="thumbs"></div><label><input type="checkbox" id="f_active" ${p.active!==0?'checked':''}> Tersedia</label><p class="row"><button id="sv">Simpan</button><button class="o" id="cx">Batal</button></p></div>`;document.body.appendChild(m);
-let logoV=p.logo||'';const lprev=()=>{$('#f_logoprev').innerHTML=logoV?`<span class="pv lg"><img src="${esc(logoV)}" alt=""><b data-rml="1">×</b></span>`:''};lprev();
-$('#f_logoprev').onclick=e=>{if(e.target.dataset.rml){logoV='';$('#f_logourl').value='';lprev()}};
-$('#f_logofile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logoV=await imgFile(f,500,'image/png');$('#f_logourl').value='';lprev()}catch{toast('File harus berupa gambar',1)}e.target.value=''};
-$('#f_logourl').oninput=()=>{const u=safeUrl($('#f_logourl').value.trim(),['https:','http:']);if(u){logoV=u;lprev()}};
-let imgsL=(p.images||[]).slice();const prev=()=>{$('#f_prev').innerHTML=imgsL.map((u,i)=>`<span class="pv"><img src="${esc(u)}" alt=""><b data-rm="${i}">×</b></span>`).join('')};prev();
-$('#f_prev').onclick=e=>{if(e.target.dataset.rm!==undefined){imgsL.splice(+e.target.dataset.rm,1);prev()}};
-$('#f_addurl').onclick=()=>{const u=safeUrl($('#f_url').value.trim(),['https:','http:']);if(!u)return toast('URL foto tidak valid',1);imgsL.push(u);$('#f_url').value='';prev()};
-$('#f_file').onchange=async e=>{for(const f of e.target.files){try{imgsL.push(await imgFile(f,1000))}catch{}}e.target.value='';prev()};
-$('#cx').onclick=()=>m.remove();$('#sv').onclick=()=>{const n=$('#f_name').value.trim(),pr=parseInt($('#f_price').value),st=parseInt($('#f_stock').value);if(!n||!(pr>=0)||!(st>=0))return toast('Nama, harga, stok wajib valid',1);
-const o={id:p.id||Date.now(),name:n.slice(0,100),description:$('#f_description').value.slice(0,500),price:pr,category:$('#f_category').value.trim()||'Umum',stock:st,images:imgsL,image:imgsL[0]||logoV,logo:logoV,active:$('#f_active').checked?1:0};
-if(p.id)D.products[D.products.findIndex(x=>x.id===p.id)]=o;else D.products.push(o);save();m.remove();draw();toast('Tersimpan');panel('prod')}}
-function sform(V){const c=D.cfg,F=[['store','Nama toko'],['slogan','Slogan'],['footer','Footer'],['wa','WhatsApp Owner (628xxx)'],['tg','Telegram Owner (username)'],['csWa','WhatsApp CS'],['csTg','Telegram CS'],['csDiscord','Link Discord CS']],C=[['wa','Channel WhatsApp'],['tg','Channel Telegram'],['discord','Server Discord'],['tiktok','TikTok']];
-V(`<div class="glass" style="padding:14px;margin-top:14px">${F.map(f=>`<p><input data-k="${f[0]}" placeholder="${f[1]}" title="${f[1]}" value="${esc(c[f[0]])}" class="w"></p>`).join('')}<h3>Logo</h3><p class="tg mu">Tampil di kotak atas menggantikan teks. Pakai PNG transparan agar paling rapi. Tanpa logo, dipakai emblem bawaan.</p><p><input id="logoFile" type="file" accept="image/*" class="w"></p><p><button type="button" class="o" id="logoRemove">Pakai logo bawaan</button></p>
-<h3>Sinkronisasi online</h3><p class="tg mu">Isi SYNC_URL di kode (lihat panduan), lalu masukkan kunci tulis di sini. Kunci hanya disimpan di perangkat Owner ini.</p><p><input id="syncKey" type="password" class="w" placeholder="Kunci tulis Firebase" value="${esc(localStorage.getItem('reyyKey')||'')}"></p>
-<h3>Komunitas</h3><label><input type="checkbox" id="cs" ${c.comm.show?'checked':''}> Tampilkan menu</label>${C.map(f=>`<p><input data-c="${f[0]}" placeholder="${f[1]}" value="${esc(c.comm[f[0]])}" class="w"></p>`).join('')}<h3>Pembayaran (Nama|Detail per baris)</h3><textarea id="pay">${c.payments.map(p=>p.name+'|'+p.detail).join('\n')}</textarea><h3>Musik manual (Judul|URL audio|URL gambar opsional per baris)</h3><p class="tg mu">Untuk pencarian katalog musik, masukkan Audius API Key. API Key dapat dibuat gratis melalui portal resmi Audius.</p><p><input id="audiusKey" class="w" placeholder="Audius API Key" value="${esc(c.audiusKey||'')}"></p><textarea id="mus">${c.music.map(m=>m.title+'|'+m.url+(m.cover?'|'+m.cover:'')).join('\n')}</textarea>
-<p><label><input type="checkbox" id="mo" ${c.musicOn?'checked':''}> Pemutar musik aktif</label></p><p><label><input type="checkbox" id="mn" ${c.maintenance?'checked':''}> Maintenance mode</label></p><p class="tg mu">Catatan: versi HTML statis menyimpan data di browser perangkat ini. Untuk toko publik multi-perangkat dan autentikasi Owner yang benar-benar aman, hubungkan ke backend/database dan autentikasi server.</p><button id="ss">Simpan pengaturan</button></div>`);
-const ln=id=>$(id).value.split('\n').map(l=>l.split('|')).filter(x=>x[0].trim()&&x[1]);
-$('#logoRemove').onclick=()=>{c.logo='';save();draw();panel('set');toast('Logo bawaan dipakai')};
-$('#ss').onclick=async()=>{const f=$('#logoFile').files?.[0];if(f){try{c.logo=await imgFile(f,420,'image/png')}catch{return toast('Logo harus berupa gambar',1)}}
-document.querySelectorAll('[data-k]').forEach(i=>c[i.dataset.k]=i.value);document.querySelectorAll('[data-c]').forEach(i=>c.comm[i.dataset.c]=i.value);localStorage.setItem('reyyKey',$('#syncKey').value.trim());c.comm.show=$('#cs').checked;c.payments=ln('#pay').map(x=>({name:x[0].trim(),detail:x[1].trim()}));const musicRows=ln('#mus');const badMusic=musicRows.find(x=>!safeUrl(x[1].trim(),['https:','http:']));if(badMusic)return toast('URL musik harus menggunakan HTTP/HTTPS',1);c.music=musicRows.map(x=>({title:x[0].trim(),url:x[1].trim(),cover:safeUrl((x[2]||'').trim(),['https:','http:'])}));c.audiusKey=$('#audiusKey').value.trim();c.musicOn=$('#mo').checked;c.maintenance=$('#mn').checked;save();draw();toast('Pengaturan diterapkan')}}
 
-/* ===== FITUR PELANGGAN TAMBAHAN ===== */
+// Panel Owner: autentikasi password & manajemen toko
+const OWNER_CODE='REYY-ACCESS-26';
+const Hf=s=>{let h=5381;for(const c of 'reyy'+s)h=(h*33)^c.charCodeAt(0);return'f'+(h>>>0)};
+async function Hs(s){
+  try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('reyy'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{return''}
+}
+async function H(s){return(await Hs(s))||Hf(s)}
+async function Hok(p){const a=await Hs(p),f=Hf(p);return !!D.hash&&(D.hash===a||D.hash===f||D.hashF===f)}
+const ST=['Pending','Menunggu pembayaran','Sudah dibayar','Diproses','Selesai','Dibatalkan'];
+const PB=h=>$('#pnb').innerHTML=h;
+
+function leaveOwner(){
+  delete sessionStorage.reyyOwn;
+  $('#mA').classList.remove('on');
+  $('#pn').classList.remove('on');
+  $('#pnb').innerHTML='';
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  if(location.hash==='#owner'){try{location.hash=''}catch{}}
+  draw();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function gate(){
+  if(location.hash!=='#owner'){$('#pn').classList.remove('on');return}
+  $('#pn').classList.add('on');
+  if(sessionStorage.reyyOwn)return panel('home');
+  PB(`
+    <div class="owner-login">
+      <div class="logo">Reyy Store · Owner</div>
+      <h2>${D.hash?'Masuk Dashboard Owner':'Buat Password Owner'}</h2>
+      <p class="mu">Masukkan password Owner untuk melanjutkan.</p>
+      <div class="pass-wrap"><input id="pw" type="password" autocomplete="current-password" placeholder="Password Owner (min. 8 karakter)"><button class="o eye-btn" type="button" id="pwEye">◉</button></div>
+      <div class="owner-actions"><button id="go">${D.hash?'Masuk Dashboard':'Simpan Password'}</button><button class="o" id="bk">← Kembali ke Katalog</button></div>
+      ${D.hash?'<p style="margin:14px 0 0"><button class="o" id="pwReset" type="button">Lupa password?</button></p>':''}
+    </div>`);
+  if($('#pwReset'))$('#pwReset').onclick=()=>{
+    open(`<h3>Atur ulang password</h3><p class="mu">Masukkan kode akses Owner. Password lama dihapus, lalu kamu membuat password baru. Data toko tidak berubah.</p><input id="rsCode" type="password" class="w" autocomplete="off" placeholder="Kode akses Owner"><p><button id="rsGo" type="button">Atur ulang</button></p>`);
+    const go=()=>{
+      if($('#rsCode').value.trim()!==OWNER_CODE)return toast('Kode akses salah',1);
+      D.hash='';delete D.hashF;save();
+      $('#mA').classList.remove('on');
+      gate();
+      toast('Password dihapus, buat yang baru');
+    };
+    $('#rsGo').onclick=go;
+    $('#rsCode').onkeydown=e=>{if(e.key==='Enter')go()};
+  };
+  $('#bk').onclick=leaveOwner;
+  $('#pwEye').onclick=()=>{const f=$('#pw');f.type=f.type==='password'?'text':'password';$('#pwEye').textContent=f.type==='password'?'◉':'◎'};
+  $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#go').onclick=async()=>{
+    const p=$('#pw').value;
+    if(!D.hash){
+      if(p.length<8)return toast('Minimal 8 karakter',1);
+      D.hash=await H(p);D.hashF=Hf(p);save();
+    }else{
+      if(!await Hok(p))return toast('Password salah',1);
+      const a=await Hs(p);
+      if((a&&D.hash!==a)||D.hashF!==Hf(p)){if(a)D.hash=a;D.hashF=Hf(p);save()}
+    }
+    sessionStorage.reyyOwn=1;
+    panel('home');
+  };
+}
+
+function bar(){
+  return `<header class="glass row" style="padding:12px 18px;justify-content:space-between">
+    <div class="logo">${esc(D.cfg.store)} · Owner</div>
+    <div class="row">${[['home','Ringkasan'],['orders','Pesanan'],['prod','Produk'],['ban','Banner'],['set','Pengaturan'],['promo','Promo & Flash Sale'],['reviews','Ulasan'],['notice','Kelola Notifikasi'],['bak','Backup']].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('')}<button class="d" id="lo">Keluar</button></div>
+  </header><div id="pv2"></div>`;
+}
+
+function panel(t){
+  PB(bar());
+  $('#pnb').onclick=e=>{if(e.target.dataset.t)panel(e.target.dataset.t)};
+  $('#lo').onclick=async()=>{if(await glassConfirm('Keluar dari panel Owner?'))leaveOwner()};
+  const V=h=>$('#pv2').innerHTML=h;
+
+  if(t==='home'){
+    const o=D.orders,rev=o.filter(x=>['Sudah dibayar','Diproses','Selesai'].includes(x.status)).reduce((a,x)=>a+(x.total??x.price*x.qty),0);
+    V(`<div class="grid">${[['Produk',D.products.length],['Pesanan',o.length],['Pending',o.filter(x=>x.status==='Pending'||x.status==='Menunggu pembayaran').length],['Berhasil',o.filter(x=>x.status==='Selesai').length],['Pendapatan',rp(rev)]].map(x=>`<div class="glass b"><span class="mu">${x[0]}</span><h2>${x[1]}</h2></div>`).join('')}</div><div class="glass sc" style="padding:14px;margin-top:14px"><h3>Aktivitas terbaru</h3><table>${o.slice(-6).reverse().map(x=>`<tr><td>${esc(x.id)}<td>${esc(x.name)}<td>${x.status}`).join('')||'<tr><td class="mu">Belum ada'}</table></div>`);
+  }
+  if(t==='orders'){
+    const q=window._q||'';
+    const o=D.orders.filter(x=>(x.id+x.name).toLowerCase().includes(q.toLowerCase())).slice().reverse();
+    V(`<div class="glass" style="padding:14px;margin-top:14px"><p><input id="sq" placeholder="Cari ID / produk" value="${esc(q)}"> <button id="sb">Cari</button></p><div class="sc"><table><tr><th>ID<th>Produk<th>Total<th>Via<th>Pembeli<th>Status${o.map(x=>`<tr><td>${esc(x.id)}<td>${esc(x.name)} ×${x.qty}<td>${rp(x.total??x.price*x.qty)}<td>${x.ch}<td>${esc(x.buyer)}<td><select data-o="${x.id}">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}`).join('')}</select>`).join('')}</table></div></div>`);
+    $('#sb').onclick=()=>{window._q=$('#sq').value;panel('orders')};
+    $('#pv2').onchange=e=>{
+      const id=e.target.dataset.o;if(!id)return;
+      const x=D.orders.find(y=>y.id===id);if(!x)return;
+      const s=e.target.value,p=D.products.find(y=>y.id===x.pid),needsStock=['Sudah dibayar','Diproses','Selesai'].includes(s);
+      if(needsStock&&!x.stockDeducted){
+        if(!p||p.stock<x.qty){toast('Stok tidak cukup untuk mengonfirmasi pesanan ini',1);e.target.value=x.status;return}
+        p.stock-=x.qty;x.stockDeducted=true;
+      }
+      if(s==='Dibatalkan'&&x.stockDeducted){if(p)p.stock+=x.qty;x.stockDeducted=false}
+      x.status=s;
+      if(s==='Selesai'&&!x.pointsAwarded&&x.buyer){
+        const pts=Math.max(1,Math.floor((x.total??x.price*x.qty)/10000));
+        D.memberPoints[x.buyer]=(Number(D.memberPoints[x.buyer])||0)+pts;
+        x.pointsAwarded=true;
+      }
+      save();draw();panel('orders');toast('Status diperbarui');
+    };
+  }
+  if(t==='prod'){
+    V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button><div class="sc"><table><tr><th>Produk<th>Harga<th>Stok<th>Status<th>${D.products.map(x=>`<tr><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td><button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`).join('')}</table></div></div>`);
+    $('#np').onclick=()=>pform();
+    $('#pv2').onclick=e=>{
+      if(e.target.dataset.e)pform(D.products.find(x=>x.id==e.target.dataset.e));
+      if(e.target.dataset.d){
+        const id=e.target.dataset.d;
+        glassConfirm('Hapus produk ini?').then(ok=>{if(ok){D.products=D.products.filter(x=>x.id!=id);save();draw();panel('prod')}});
+      }
+    };
+  }
+  if(t==='ban')bform(V);
+  if(t==='set')sform(V);
+  if(t==='promo'){
+    const ps=D.cfg.promos||[],f=D.cfg.flashSale||{};
+    V(`<div class="glass feature-panel"><h3>⚡ Flash Sale</h3><label><input type="checkbox" id="fsActive" ${f.active?'checked':''}> Aktifkan Flash Sale</label><p><input id="fsPercent" type="number" min="1" max="90" class="w" value="${Number(f.percent)||10}" placeholder="Diskon persen"></p><p><input id="fsEnd" type="date" class="w" value="${esc(f.end||'')}"></p><button id="saveFlash">Simpan Flash Sale</button><hr><h3>🎟️ Kode Promo</h3><div class="feature-row"><input id="newPromoCode" placeholder="KODE" style="flex:1"><input id="newPromoPercent" type="number" min="1" max="90" placeholder="Diskon %" style="width:100px"><input id="newPromoEnd" type="date"></div><button id="addPromo" style="margin-top:8px">Tambah kode promo</button>${ps.map((x,i)=>`<div class="notice-item feature-row"><div style="flex:1"><b>${esc(x.code)}</b><div class="tg">Diskon ${Number(x.percent)||0}% · ${x.expires?esc(x.expires):'Tanpa batas'}</div></div><button class="o" data-promo-toggle="${i}">${x.active===false?'Aktifkan':'Nonaktifkan'}</button><button class="d" data-promo-del="${i}">Hapus</button></div>`).join('')||'<p class="mu">Belum ada kode promo.</p>'}</div>`);
+    $('#saveFlash').onclick=()=>{D.cfg.flashSale={active:$('#fsActive').checked,percent:Math.min(90,Math.max(1,Number($('#fsPercent').value)||10)),end:$('#fsEnd').value};save();draw();panel('promo');toast('Flash Sale disimpan')};
+    $('#addPromo').onclick=()=>{
+      const code=$('#newPromoCode').value.trim().toUpperCase(),percent=Math.min(90,Math.max(1,Number($('#newPromoPercent').value)||0));
+      if(!code||!percent)return toast('Kode dan diskon wajib diisi',1);
+      if(ps.some(x=>x.code===code))return toast('Kode sudah ada',1);
+      ps.push({code,percent,expires:$('#newPromoEnd').value,active:true});
+      D.cfg.promos=ps;save();panel('promo');toast('Kode promo dibuat');
+    };
+    $('#pv2').onclick=e=>{
+      if(e.target.dataset.promoToggle!==undefined){const x=ps[Number(e.target.dataset.promoToggle)];if(x){x.active=x.active===false;save();panel('promo')}}
+      if(e.target.dataset.promoDel!==undefined){ps.splice(Number(e.target.dataset.promoDel),1);save();panel('promo')}
+    };
+  }
+  const NTYPES=[{value:'Info',label:'Info'},{value:'Promo',label:'Promo'},{value:'Penting',label:'Penting'}];
+  if(t==='notice'){
+    const ns=D.cfg.notices=D.cfg.notices||[];
+    V(`<div class="glass feature-panel"><h3>🔔 Kelola Notifikasi</h3><p class="mu tg">Pengumuman ini akan tampil di menu Notifikasi pelanggan di website.</p><button id="noticeAdd">＋ Buat notifikasi</button>${ns.slice().reverse().map((n,i)=>`<div class="notice-item"><div class="feature-row"><div style="flex:1"><b>${esc(n.title)}</b><div class="tg">${esc(n.type||'Info')} · ${n.active===false?'Nonaktif':'Aktif'} · ${n.created?new Date(n.created).toLocaleString('id-ID'):''}</div></div><button class="o" data-notice-edit="${ns.length-1-i}">Edit</button><button class="o" data-notice-toggle="${ns.length-1-i}">${n.active===false?'Aktifkan':'Nonaktifkan'}</button><button class="d" data-notice-del="${ns.length-1-i}">Hapus</button></div><p>${esc(n.body)}</p></div>`).join('')||'<p class="mu">Belum ada notifikasi.</p>'}<hr><h3>📲 Push notification ke HP</h3><p class="tg mu">Belum aktif. Push notification memerlukan HTTPS, service worker, izin dari pelanggan, serta konfigurasi Firebase Cloud Messaging (VAPID dan pengiriman pesan dari server).</p></div>`);
+    const editNotice=i=>{
+      const n=ns[i]||{};
+      open(`<h3>${i===null?'Buat':'Edit'} notifikasi</h3><p><input id="noticeTitle" class="w" maxlength="90" placeholder="Judul pengumuman" value="${esc(n.title||'')}"></p><div style="margin:10px 0">${gSel('noticeType',NTYPES,n.type||'Info')}</div><p><textarea id="noticeBody" maxlength="500" placeholder="Tulis isi pengumuman...">${esc(n.body||'')}</textarea></p><button id="noticeSave">Simpan notifikasi</button>`);
+      setupGlassSelect('noticeTypeBox','noticeType',NTYPES);
+      $('#noticeSave').onclick=()=>{
+        const title=$('#noticeTitle').value.trim(),body=$('#noticeBody').value.trim();
+        if(!title||!body)return toast('Judul dan isi wajib diisi',1);
+        const item={id:n.id||('NT-'+Date.now()),title,body,type:$('#noticeType').value,active:n.active!==false,created:n.created||Date.now()};
+        if(i===null)ns.push(item);else ns[i]=item;
+        D.cfg.notices=ns;save();$('#mA').classList.remove('on');panel('notice');toast('Notifikasi tersimpan');
+      };
+    };
+    $('#noticeAdd').onclick=()=>editNotice(null);
+    $('#pv2').onclick=e=>{
+      const d=e.target.dataset;
+      if(d.noticeEdit!==undefined)editNotice(Number(d.noticeEdit));
+      if(d.noticeToggle!==undefined){const n=ns[Number(d.noticeToggle)];if(n){n.active=n.active===false;save();panel('notice')}}
+      if(d.noticeDel!==undefined){ns.splice(Number(d.noticeDel),1);save();panel('notice')}
+    };
+  }
+  if(t==='reviews'){
+    const rs=D.reviews||[];
+    V(`<div class="glass feature-panel"><h3>Moderasi ulasan</h3>${rs.slice().reverse().map(r=>`<div class="review-item"><b>${esc(r.name||'Pelanggan')}</b> · ${'★'.repeat(Number(r.rating)||5)}<p>${esc(r.text)}</p><small class="mu">Produk: ${esc(D.products.find(p=>String(p.id)===String(r.pid))?.name||'Produk dihapus')}</small><div class="feature-row" style="margin-top:8px"><span class="pill">${r.approved?'Tayang':'Menunggu'}</span><button data-review-approve="${esc(r.id)}">${r.approved?'Sembunyikan':'Setujui'}</button><button class="d" data-review-delete="${esc(r.id)}">Hapus</button></div></div>`).join('')||'<p class="mu">Belum ada ulasan.</p>'}</div>`);
+    $('#pv2').onclick=e=>{
+      const a=e.target.dataset;
+      if(a.reviewApprove){const r=rs.find(x=>String(x.id)===a.reviewApprove);if(r)r.approved=!r.approved;save();panel('reviews')}
+      if(a.reviewDelete){D.reviews=rs.filter(x=>String(x.id)!==a.reviewDelete);save();panel('reviews')}
+    };
+  }
+  if(t==='bak'){
+    V('<div class="glass backup-panel"><button class="backup-action" id="ex">Unduh backup</button><label class="backup-action backup-restore" for="im">Pulihkan backup<input type="file" id="im" accept=".json,application/json"></label><p class="backup-hint">Simpan file backup dengan aman. Pemulihan akan mengganti data toko saat ini.</p></div>');
+    $('#ex').onclick=()=>{
+      const a=document.createElement('a');
+      const u=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));
+      a.href=u;a.download='reyy-backup.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(u),1000);
+    };
+    $('#im').onchange=async e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      if(!await glassConfirm('Pulihkan backup ini? Data toko saat ini akan diganti.')){e.target.value='';return}
+      const r=new FileReader();
+      r.onload=()=>{
+        try{
+          const x=JSON.parse(r.result);
+          if(!x.products||!x.cfg||!Array.isArray(x.products))throw 0;
+          const oh=D.hash,of=D.hashF;
+          D=x;if(oh){D.hash=oh;D.hashF=of}
+          save();draw();panel('bak');toast('Backup berhasil dipulihkan');
+        }catch{toast('File backup tidak valid',1)}
+        e.target.value='';
+      };
+      r.onerror=()=>{toast('File tidak dapat dibaca',1);e.target.value=''};
+      r.readAsText(file);
+    };
+  }
+}
+
+function bform(V){
+  const L=D.cfg.banners=D.cfg.banners||[];
+  V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="nb">Tambah banner</button><p class="tg mu">Banner berganti otomatis dan bisa digeser dengan panah. Tanpa banner, tampil banner bawaan.</p>${L.map(b=>`<div class="brow">${b.image?`<img src="${esc(b.image)}" class="bth" alt="">`:'<div class="bth ph"></div>'}<div class="meta"><b>${esc(b.title||'(tanpa judul)')}</b><small class="mu">${esc(b.text||'')}</small></div><button data-be="${b.id}">Edit</button><button class="d" data-bd="${b.id}">Hapus</button></div>`).join('')}</div>`);
+  $('#nb').onclick=()=>bnform();
+  $('#pv2').onclick=e=>{
+    const d=e.target.dataset;
+    if(d.be)bnform(L.find(x=>x.id==d.be));
+    if(d.bd)glassConfirm('Hapus banner ini?').then(ok=>{if(ok){D.cfg.banners=L.filter(x=>x.id!=d.bd);save();draw();panel('ban')}});
+  };
+}
+
+function bnform(b){
+  b=b||{};
+  const m=document.createElement('div');
+  m.className='modal on';m.style.zIndex=70;
+  m.innerHTML=`<div class="glass"><h3>${b.id?'Edit':'Tambah'} banner</h3><p><input id="b_tag" class="w" placeholder="Label kecil (mis. Koleksi baru)" value="${esc(b.tag||'')}"></p><p><input id="b_title" class="w" placeholder="Judul" value="${esc(b.title||'')}"></p><p><textarea id="b_text" placeholder="Teks singkat">${esc(b.text||'')}</textarea></p><p><input id="b_url" class="w" placeholder="URL gambar (opsional)" value="${b.image&&!b.image.startsWith('data:')?esc(b.image):''}"></p><p><input type="file" id="b_file" accept="image/*"></p><p class="row"><button id="bs">Simpan</button><button class="o" id="bc">Batal</button></p></div>`;
+  document.body.appendChild(m);
+  let data=b.image||'';
+  $('#b_file').onchange=async e=>{const f=e.target.files[0];if(f)try{data=await imgFile(f,1600);$('#b_url').value=''}catch{toast('File harus berupa gambar',1)}};
+  $('#bc').onclick=()=>m.remove();
+  $('#bs').onclick=()=>{
+    const o={id:b.id||Date.now(),tag:$('#b_tag').value.trim().slice(0,40),title:$('#b_title').value.trim().slice(0,90),text:$('#b_text').value.trim().slice(0,220),image:$('#b_url').value.trim()||data};
+    if(!o.title&&!o.image)return toast('Isi judul atau gambar',1);
+    const L=D.cfg.banners;
+    if(b.id)L[L.findIndex(x=>x.id===b.id)]=o;else L.push(o);
+    save();m.remove();draw();panel('ban');toast('Banner tersimpan');
+  };
+}
+
+function pform(p){
+  p=p||{};
+  const m=document.createElement('div');
+  m.className='modal on';m.style.zIndex=70;
+  m.innerHTML=`<div class="glass"><h3>${p.id?'Edit':'Tambah'} produk</h3>${[['name','Nama'],['category','Kategori'],['price','Harga','number'],['stock','Stok','number']].map(f=>`<p><input id="f_${f[0]}" type="${f[2]||'text'}" placeholder="${f[1]}" value="${esc(p[f[0]]??'')}" class="w"></p>`).join('')}<p><textarea id="f_description" placeholder="Deskripsi">${esc(p.description||'')}</textarea></p><h4 class="fh">Logo produk</h4><p class="fs">Tampil di katalog saja.</p><p><input id="f_logourl" placeholder="URL logo (atau pilih file di bawah)" class="w" value="${esc(p.logo&&!p.logo.startsWith('data:')?p.logo:'')}"></p><p><input type="file" id="f_logofile" accept="image/*"></p><div id="f_logoprev" class="lgprev"></div><h4 class="fh">Foto produk</h4><p class="fs">Tampil di halaman Detail. Bisa lebih dari 1.</p><p class="row"><input id="f_url" placeholder="URL foto" class="g"><button type="button" class="o" id="f_addurl">Tambah</button></p><p><input type="file" id="f_file" accept="image/*" multiple></p><div id="f_prev" class="thumbs"></div><label><input type="checkbox" id="f_active" ${p.active!==0?'checked':''}> Tersedia</label><p class="row"><button id="sv">Simpan</button><button class="o" id="cx">Batal</button></p></div>`;
+  document.body.appendChild(m);
+
+  let logoV=p.logo||'';
+  const lprev=()=>{$('#f_logoprev').innerHTML=logoV?`<span class="pv lg"><img src="${esc(logoV)}" alt=""><b data-rml="1">×</b></span>`:''};
+  lprev();
+  $('#f_logoprev').onclick=e=>{if(e.target.dataset.rml){logoV='';$('#f_logourl').value='';lprev()}};
+  $('#f_logofile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{logoV=await imgFile(f,500,'image/png');$('#f_logourl').value='';lprev()}catch{toast('File harus berupa gambar',1)}e.target.value=''};
+  $('#f_logourl').oninput=()=>{const u=safeUrl($('#f_logourl').value.trim(),['https:','http:']);if(u){logoV=u;lprev()}};
+
+  let imgsL=(p.images||[]).slice();
+  const prev=()=>{$('#f_prev').innerHTML=imgsL.map((u,i)=>`<span class="pv"><img src="${esc(u)}" alt=""><b data-rm="${i}">×</b></span>`).join('')};
+  prev();
+  $('#f_prev').onclick=e=>{if(e.target.dataset.rm!==undefined){imgsL.splice(+e.target.dataset.rm,1);prev()}};
+  $('#f_addurl').onclick=()=>{const u=safeUrl($('#f_url').value.trim(),['https:','http:']);if(!u)return toast('URL foto tidak valid',1);imgsL.push(u);$('#f_url').value='';prev()};
+  $('#f_file').onchange=async e=>{for(const f of e.target.files){try{imgsL.push(await imgFile(f,1000))}catch{}}e.target.value='';prev()};
+
+  $('#cx').onclick=()=>m.remove();
+  $('#sv').onclick=()=>{
+    const n=$('#f_name').value.trim(),pr=parseInt($('#f_price').value),st=parseInt($('#f_stock').value);
+    if(!n||!(pr>=0)||!(st>=0))return toast('Nama, harga, stok wajib valid',1);
+    const o={id:p.id||Date.now(),name:n.slice(0,100),description:$('#f_description').value.slice(0,500),price:pr,category:$('#f_category').value.trim()||'Umum',stock:st,images:imgsL,image:imgsL[0]||logoV,logo:logoV,active:$('#f_active').checked?1:0};
+    if(p.id)D.products[D.products.findIndex(x=>x.id===p.id)]=o;else D.products.push(o);
+    save();m.remove();draw();toast('Tersimpan');panel('prod');
+  };
+}
+
+function sform(V){
+  const c=D.cfg;
+  const F=[['store','Nama toko'],['slogan','Slogan'],['footer','Footer'],['wa','WhatsApp Owner (628xxx)'],['tg','Telegram Owner (username)'],['csWa','WhatsApp CS'],['csTg','Telegram CS'],['csDiscord','Link Discord CS']];
+  const C=[['wa','Channel WhatsApp'],['tg','Channel Telegram'],['discord','Server Discord'],['tiktok','TikTok (link atau @username)']];
+  V(`<div class="glass" style="padding:14px;margin-top:14px">${F.map(f=>`<p><input data-k="${f[0]}" placeholder="${f[1]}" title="${f[1]}" value="${esc(c[f[0]])}" class="w"></p>`).join('')}<h3>Logo</h3><p class="tg mu">Tampil di kotak atas menggantikan teks. Pakai PNG transparan agar paling rapi. Tanpa logo, dipakai emblem bawaan.</p><p><input id="logoFile" type="file" accept="image/*" class="w"></p><p><button type="button" class="o" id="logoRemove">Pakai logo bawaan</button></p><h3>Sinkronisasi online</h3><p class="tg mu">Isi SYNC_URL di kode (lihat panduan), lalu masukkan kunci tulis di sini. Kunci hanya disimpan di perangkat Owner ini.</p><p><input id="syncKey" type="password" class="w" placeholder="Kunci tulis Firebase" value="${esc(localStorage.getItem('reyyKey')||'')}"></p><h3>Komunitas</h3><label><input type="checkbox" id="cs" ${c.comm.show?'checked':''}> Tampilkan menu</label>${C.map(f=>`<p><input data-c="${f[0]}" placeholder="${f[1]}" value="${esc(c.comm[f[0]])}" class="w"></p>`).join('')}<h3>Pembayaran (Nama|Detail per baris)</h3><textarea id="pay">${c.payments.map(p=>p.name+'|'+p.detail).join('\n')}</textarea><h3>Musik manual (Judul|URL audio|URL gambar opsional per baris)</h3><p class="tg mu">Untuk pencarian katalog musik, masukkan Audius API Key. API Key dapat dibuat gratis melalui portal resmi Audius.</p><p><input id="audiusKey" class="w" placeholder="Audius API Key" value="${esc(c.audiusKey||'')}"></p><textarea id="mus">${c.music.map(m=>m.title+'|'+m.url+(m.cover?'|'+m.cover:'')).join('\n')}</textarea><p><label><input type="checkbox" id="mo" ${c.musicOn?'checked':''}> Pemutar musik aktif</label></p><p><label><input type="checkbox" id="mn" ${c.maintenance?'checked':''}> Maintenance mode</label></p><p class="tg mu">Catatan: versi HTML statis menyimpan data di browser perangkat ini. Untuk toko publik multi-perangkat dan autentikasi Owner yang benar-benar aman, hubungkan ke backend/database dan autentikasi server.</p><button id="ss">Simpan pengaturan</button></div>`);
+
+  const ln=id=>$(id).value.split('\n').map(l=>l.split('|')).filter(x=>x[0].trim()&&x[1]);
+  $('#logoRemove').onclick=()=>{c.logo='';save();draw();panel('set');toast('Logo bawaan dipakai')};
+  $('#ss').onclick=async()=>{
+    const f=$('#logoFile').files?.[0];
+    if(f){try{c.logo=await imgFile(f,420,'image/png')}catch{return toast('Logo harus berupa gambar',1)}}
+    document.querySelectorAll('[data-k]').forEach(i=>c[i.dataset.k]=i.value);
+    document.querySelectorAll('[data-c]').forEach(i=>c.comm[i.dataset.c]=i.value);
+    localStorage.setItem('reyyKey',$('#syncKey').value.trim());
+    c.comm.show=$('#cs').checked;
+    c.payments=ln('#pay').map(x=>({name:x[0].trim(),detail:x[1].trim()}));
+    const musicRows=ln('#mus');
+    const badMusic=musicRows.find(x=>!safeUrl(x[1].trim(),['https:','http:']));
+    if(badMusic)return toast('URL musik harus menggunakan HTTP/HTTPS',1);
+    c.music=musicRows.map(x=>({title:x[0].trim(),url:x[1].trim(),cover:safeUrl((x[2]||'').trim(),['https:','http:'])}));
+    c.audiusKey=$('#audiusKey').value.trim();
+    c.musicOn=$('#mo').checked;
+    c.maintenance=$('#mn').checked;
+    save();draw();toast('Pengaturan diterapkan');
+  };
+}
+
+// Fitur pelanggan: wishlist, flash sale, ulasan, lacak pesanan, notifikasi, dan poin member
 const wishlistKey='reyyWishlist';
-function wishlistRead(){try{return JSON.parse(localStorage.getItem(wishlistKey)||'[]')}catch{return []}}
+function wishlistRead(){try{return JSON.parse(localStorage.getItem(wishlistKey)||'[]')}catch{return[]}}
 function isWished(id){return wishlistRead().some(x=>String(x)===String(id))}
-function toggleWish(id){let a=wishlistRead();const had=a.some(x=>String(x)===String(id));a=had?a.filter(x=>String(x)!==String(id)):[...a,id];try{localStorage.setItem(wishlistKey,JSON.stringify(a))}catch{}syncWish(id);toast(had?'Dihapus dari wishlist':'Ditambahkan ke wishlist')}
-function syncWish(id){const on=isWished(id);document.querySelectorAll('[data-wish]').forEach(b=>{if(String(b.dataset.wish)!==String(id))return;if(b.classList.contains('wish-toggle'))b.textContent=on?'♥ Tersimpan':'♡ Wishlist';else if(b.classList.contains('wish-d'))b.textContent=on?'♥ Wishlist':'♡ Wishlist'})}
-function flashActive(){const f=D.cfg.flashSale||{};return !!(f.active&&Number(f.percent)>0&&(!f.end||new Date(f.end)>new Date()))}
-function featurePrice(p){return flashActive()?Math.max(0,Math.round(p.price*(1-Math.min(90,Math.max(0,Number(D.cfg.flashSale.percent)||0))/100))):p.price}
-function renderFlash(){const el=$('#flashSaleView'),f=D.cfg.flashSale||{};if(!el)return;el.innerHTML=flashActive()?`<div class="sale-strip"><div class="feature-row"><div style="flex:1"><b>⚡ FLASH SALE REYY STORE</b><div class="tg">Diskon ${Math.min(90,Number(f.percent)||0)}% untuk produk aktif.</div></div><span class="pill">${f.end?'Berakhir '+esc(f.end):'Sedang berlangsung'}</span></div></div>`:''}
-function renderReviews(pid){const items=(D.reviews||[]).filter(r=>String(r.pid)===String(pid)&&r.approved);return `<section style="margin-top:14px"><h3>Ulasan pelanggan</h3>${items.length?items.slice(-8).reverse().map(r=>`<div class="review-item"><b>${esc(r.name||'Pelanggan')}</b> <span class="star">${'★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text)}</p></div>`).join(''):'<p class="mu tg">Belum ada ulasan yang ditampilkan.</p>'}<button type="button" class="o" data-review="${esc(pid)}">Tulis ulasan</button></section>`}
+function toggleWish(id){
+  let a=wishlistRead();
+  const had=a.some(x=>String(x)===String(id));
+  a=had?a.filter(x=>String(x)!==String(id)):[...a,id];
+  try{localStorage.setItem(wishlistKey,JSON.stringify(a))}catch{}
+  syncWish(id);
+  toast(had?'Dihapus dari wishlist':'Ditambahkan ke wishlist');
+}
+function syncWish(id){
+  const on=isWished(id);
+  document.querySelectorAll('[data-wish]').forEach(b=>{
+    if(String(b.dataset.wish)!==String(id))return;
+    if(b.classList.contains('wish-toggle'))b.textContent=on?'♥ Tersimpan':'♡ Wishlist';
+    else if(b.classList.contains('wish-d'))b.textContent=on?'♥ Wishlist':'♡ Wishlist';
+  });
+}
+function flashActive(){
+  const f=D.cfg.flashSale||{};
+  return !!(f.active&&Number(f.percent)>0&&(!f.end||new Date(f.end+'T23:59:59')>=new Date()));
+}
+function featurePrice(p){
+  return flashActive()?Math.max(0,Math.round(p.price*(1-Math.min(90,Math.max(0,Number(D.cfg.flashSale.percent)||0))/100))):p.price;
+}
+function renderFlash(){
+  const el=$('#flashSaleView'),f=D.cfg.flashSale||{};
+  if(!el)return;
+  el.innerHTML=flashActive()?`<div class="sale-strip"><div class="feature-row"><div style="flex:1"><b>⚡ FLASH SALE REYY STORE</b><div class="tg">Diskon ${Math.min(90,Number(f.percent)||0)}% untuk produk aktif.</div></div><span class="pill">${f.end?'Berakhir '+esc(f.end):'Sedang berlangsung'}</span></div></div>`:'';
+}
+function renderReviews(pid){
+  const items=(D.reviews||[]).filter(r=>String(r.pid)===String(pid)&&r.approved);
+  return `<section style="margin-top:14px"><h3>Ulasan pelanggan</h3>${items.length?items.slice(-8).reverse().map(r=>`<div class="review-item"><b>${esc(r.name||'Pelanggan')}</b> <span class="star">${'★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text)}</p></div>`).join(''):'<p class="mu tg">Belum ada ulasan yang ditampilkan.</p>'}<button type="button" class="o" data-review="${esc(pid)}">Tulis ulasan</button></section>`;
+}
 const RATINGS=[{value:5,label:'★★★★★ - Sangat puas'},{value:4,label:'★★★★ - Puas'},{value:3,label:'★★★ - Cukup'},{value:2,label:'★★ - Kurang'},{value:1,label:'★ - Tidak puas'}];
-function openReview(pid){open(`<h3>Tulis ulasan</h3><input id="reviewName" class="w" placeholder="Nama kamu"><div style="margin:10px 0">${gSel('reviewRating',RATINGS,5)}</div><textarea id="reviewText" placeholder="Ceritakan pengalamanmu..."></textarea><p class="tg mu">Ulasan akan ditinjau Owner sebelum ditampilkan.</p><button id="sendReview">Kirim ulasan</button>`);setupGlassSelect('reviewRatingBox','reviewRating',RATINGS);$('#sendReview').onclick=()=>{const text=$('#reviewText').value.trim(),name=$('#reviewName').value.trim();if(!text)return toast('Isi ulasan terlebih dahulu',1);D.reviews.push({id:'RV-'+Date.now(),pid,name:name.slice(0,50),rating:Number($('#reviewRating').value),text:text.slice(0,500),approved:false,t:Date.now()});save();$('#mAb').innerHTML='<h3>Terima kasih!</h3><p>Ulasan dikirim untuk ditinjau Owner.</p><button data-x>Tutup</button>';toast('Ulasan terkirim')}}
-function openTrack(){open(`<h3>📦 Lacak pesanan</h3><p class="mu">Masukkan ID pesanan yang muncul setelah checkout.</p><input id="trackId" class="w" placeholder="Contoh: RY-..."><button id="trackGo" style="margin-top:10px">Cari pesanan</button><div id="trackResult"></div>`);$('#trackGo').onclick=()=>{const id=$('#trackId').value.trim().toUpperCase(),o=D.orders.find(x=>String(x.id).toUpperCase()===id);$('#trackResult').innerHTML=o?`<div class="notice-item"><b>${esc(o.name)}</b><p>ID: ${esc(o.id)}</p><p>Status: <span class="pill">${esc(o.status)}</span></p><p>Total: <b>${rp(o.total??o.price*o.qty)}</b></p><p class="tg">${o.t?new Date(o.t).toLocaleString('id-ID'):''}</p></div>`:'<p class="tg">Pesanan tidak ditemukan di perangkat/database ini.</p>'}}
-function openWishlist(){const ids=wishlistRead(),items=ids.map(id=>D.products.find(p=>String(p.id)===String(id))).filter(Boolean);open(`<h3>♡ Wishlist kamu</h3>${items.length?items.map(p=>`<div class="notice-item feature-row"><div style="flex:1"><b>${esc(p.name)}</b><div class="pr">${rp(featurePrice(p))}</div></div><button data-wish="${p.id}" class="o">Hapus</button><button data-wbuy="${p.id}">Beli</button></div>`).join(''):'<p class="mu">Belum ada produk tersimpan.</p>'}`);$('#mAb').dataset.view='wishlist'}
-function openNotices(){const latest=(D.cfg.promos||[]).filter(p=>p.active!==false),ann=(D.cfg.notices||[]).filter(n=>n.active!==false);open(`<h3>🔔 Notifikasi toko</h3>${ann.slice().reverse().map(n=>`<div class="notice-item"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small class="tg mu">${esc(n.type||'Info')} · ${n.created?new Date(n.created).toLocaleString('id-ID'):''}</small></div>`).join('')}${flashActive()?'<div class="notice-item"><b>⚡ Flash Sale sedang berlangsung!</b><p>Diskon '+Math.min(90,Number(D.cfg.flashSale.percent)||0)+'% untuk produk.</p></div>':''}${latest.map(p=>`<div class="notice-item"><b>🎟️ Kode promo ${esc(p.code)}</b><p>Diskon ${Number(p.percent)||0}%${p.expires?' · berlaku sampai '+esc(p.expires):''}</p></div>`).join('')}${!ann.length&&!latest.length&&!flashActive()?'<p class="mu">Belum ada pengumuman.</p>':''}`)}
-function openPoints(){const who=localStorage.getItem('reyyMemberName')||'';open(`<h3>🏆 Poin member</h3><p class="mu">Masukkan nama yang digunakan saat transaksi untuk melihat poin lokal perangkat ini.</p><input id="pointName" class="w" placeholder="Nama pelanggan" value="${esc(who)}"><button id="pointGo" style="margin-top:10px">Lihat poin</button><div id="pointResult"></div><p class="tg mu">Kumpulkan poin dari setiap pesanan yang berstatus Selesai. Poin otomatis tercatat sesuai nama transaksi dan bisa dicek kapan saja untuk reward atau promo spesial member.</p>`);$('#pointGo').onclick=()=>{const n=$('#pointName').value.trim();localStorage.setItem('reyyMemberName',n);$('#pointResult').innerHTML=n?`<div class="notice-item"><b>${Number(D.memberPoints[n]||0)} poin</b><p class="tg">Saldo untuk ${esc(n)}</p></div>`:'<p class="mu">Masukkan nama terlebih dahulu.</p>'}}
-document.addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(w){e.preventDefault();toggleWish(w.dataset.wish);if($('#mA').classList.contains('on')&&$('#mAb').dataset.view==='wishlist')openWishlist();return}const b=e.target.closest('[data-wbuy]');if(b){buyDlg(b.dataset.wbuy);return}const rv=e.target.closest('[data-review]');if(rv){openReview(rv.dataset.review);return}});
-$('#openWishlist').onclick=openWishlist;$('#openTrack').onclick=openTrack;$('#openNotices').onclick=openNotices;$('#openPoints').onclick=openPoints;
+function openReview(pid){
+  open(`<h3>Tulis ulasan</h3><input id="reviewName" class="w" placeholder="Nama kamu"><div style="margin:10px 0">${gSel('reviewRating',RATINGS,5)}</div><textarea id="reviewText" placeholder="Ceritakan pengalamanmu..."></textarea><p class="tg mu">Ulasan akan ditinjau Owner sebelum ditampilkan.</p><button id="sendReview">Kirim ulasan</button>`);
+  setupGlassSelect('reviewRatingBox','reviewRating',RATINGS);
+  $('#sendReview').onclick=()=>{
+    const text=$('#reviewText').value.trim(),name=$('#reviewName').value.trim();
+    if(!text)return toast('Isi ulasan terlebih dahulu',1);
+    D.reviews.push({id:'RV-'+Date.now(),pid,name:name.slice(0,50),rating:Number($('#reviewRating').value),text:text.slice(0,500),approved:false,t:Date.now()});
+    save();
+    $('#mAb').innerHTML='<h3>Terima kasih!</h3><p>Ulasan dikirim untuk ditinjau Owner.</p><button data-x>Tutup</button>';
+    toast('Ulasan terkirim');
+  };
+}
+function openTrack(){
+  open(`<h3>📦 Lacak pesanan</h3><p class="mu">Masukkan ID pesanan yang muncul setelah checkout.</p><input id="trackId" class="w" placeholder="Contoh: RY-..."><button id="trackGo" style="margin-top:10px">Cari pesanan</button><div id="trackResult"></div>`);
+  $('#trackGo').onclick=()=>{
+    const id=$('#trackId').value.trim().toUpperCase(),o=D.orders.find(x=>String(x.id).toUpperCase()===id);
+    $('#trackResult').innerHTML=o?`<div class="notice-item"><b>${esc(o.name)}</b><p>ID: ${esc(o.id)}</p><p>Status: <span class="pill">${esc(o.status)}</span></p><p>Total: <b>${rp(o.total??o.price*o.qty)}</b></p><p class="tg">${o.t?new Date(o.t).toLocaleString('id-ID'):''}</p></div>`:'<p class="tg">Pesanan tidak ditemukan di perangkat/database ini.</p>';
+  };
+}
+function openWishlist(){
+  const ids=wishlistRead(),items=ids.map(id=>D.products.find(p=>String(p.id)===String(id))).filter(Boolean);
+  open(`<h3>♡ Wishlist kamu</h3>${items.length?items.map(p=>`<div class="notice-item feature-row"><div style="flex:1"><b>${esc(p.name)}</b><div class="pr">${rp(featurePrice(p))}</div></div><button data-wish="${p.id}" class="o">Hapus</button><button data-wbuy="${p.id}">Beli</button></div>`).join(''):'<p class="mu">Belum ada produk tersimpan.</p>'}`);
+  $('#mAb').dataset.view='wishlist';
+}
+function openNotices(){
+  const latest=(D.cfg.promos||[]).filter(p=>p.active!==false),ann=(D.cfg.notices||[]).filter(n=>n.active!==false);
+  open(`<h3>🔔 Notifikasi toko</h3>${ann.slice().reverse().map(n=>`<div class="notice-item"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small class="tg mu">${esc(n.type||'Info')} · ${n.created?new Date(n.created).toLocaleString('id-ID'):''}</small></div>`).join('')}${flashActive()?'<div class="notice-item"><b>⚡ Flash Sale sedang berlangsung!</b><p>Diskon '+Math.min(90,Number(D.cfg.flashSale.percent)||0)+'% untuk produk.</p></div>':''}${latest.map(p=>`<div class="notice-item"><b>🎟️ Kode promo ${esc(p.code)}</b><p>Diskon ${Number(p.percent)||0}%${p.expires?' · berlaku sampai '+esc(p.expires):''}</p></div>`).join('')}${!ann.length&&!latest.length&&!flashActive()?'<p class="mu">Belum ada pengumuman.</p>':''}`);
+}
+function openPoints(){
+  const who=localStorage.getItem('reyyMemberName')||'';
+  open(`<h3>🏆 Poin member</h3><p class="mu">Masukkan nama yang digunakan saat transaksi untuk melihat poin lokal perangkat ini.</p><input id="pointName" class="w" placeholder="Nama pelanggan" value="${esc(who)}"><button id="pointGo" style="margin-top:10px">Lihat poin</button><div id="pointResult"></div><p class="tg mu">Poin diberikan Owner saat pesanan berstatus Selesai. Pada versi HTML statis, saldo poin mengikuti data yang tersimpan/sinkron di perangkat ini.</p>`);
+  $('#pointGo').onclick=()=>{
+    const n=$('#pointName').value.trim();
+    localStorage.setItem('reyyMemberName',n);
+    $('#pointResult').innerHTML=n?`<div class="notice-item"><b>${Number(D.memberPoints[n]||0)} poin</b><p class="tg">Saldo untuk ${esc(n)}</p></div>`:'<p class="mu">Masukkan nama terlebih dahulu.</p>';
+  };
+}
+document.addEventListener('click',e=>{
+  const w=e.target.closest('[data-wish]');
+  if(w){e.preventDefault();toggleWish(w.dataset.wish);if($('#mA').classList.contains('on')&&$('#mAb').dataset.view==='wishlist')openWishlist();return}
+  const b=e.target.closest('[data-wbuy]');
+  if(b){buyDlg(b.dataset.wbuy);return}
+  const rv=e.target.closest('[data-review]');
+  if(rv){openReview(rv.dataset.review);return}
+});
+$('#openWishlist').onclick=openWishlist;
+$('#openTrack').onclick=openTrack;
+$('#openNotices').onclick=openNotices;
+$('#openPoints').onclick=openPoints;
 renderFlash();
 
-/* ===== AKSES OWNER TERSEMBUNYI DARI KATALOG =====
-   Ketuk logo Reyy Store 5 kali dalam 3 detik, lalu masukkan kode akses.
-   Setelah itu tetap wajib melewati password Owner yang sudah ada.
-*/
+// Akses Owner via 5 ketukan pada logo + kode akses REYY-ACCESS-26
 let ownerTapCount=0,ownerTapTimer;
 $('#store').addEventListener('click',()=>{
   ownerTapCount++;
@@ -662,13 +1533,25 @@ $('#store').addEventListener('click',()=>{
     $('#ownerCodeSubmit').onclick=()=>{
       const code=field.value.trim();
       close();
-      if(code!=='REYY-ACCESS-26'){toast('Kode akses salah',1);return}
+      if(code!==OWNER_CODE){toast('Kode akses salah',1);return}
       location.hash='owner';
     };
     field.onkeydown=e=>{if(e.key==='Enter')$('#ownerCodeSubmit').click();if(e.key==='Escape')close()};
     modal.onclick=e=>{if(e.target===modal)close()};
   }
 });
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#glassConfirmModal').classList.contains('on')){$('#glassConfirmNo').click();return}['#mA','#musicModal'].forEach(q=>$(q).classList.remove('on'));closeGlassMenus()});
-addEventListener('hashchange',gate);draw();gate();pull();setInterval(pull,30000);
-</script></body></html>
+
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if($('#glassConfirmModal').classList.contains('on')){$('#glassConfirmNo').click();return}
+  ['#mA','#musicModal'].forEach(q=>$(q).classList.remove('on'));
+  closeGlassMenus();
+});
+addEventListener('hashchange',gate);
+draw();
+gate();
+pull();
+setInterval(pull,30000);
+</script>
+</body>
+</html>
