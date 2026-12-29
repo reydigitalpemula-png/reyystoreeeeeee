@@ -12,7 +12,7 @@
     var r=document.documentElement;
     if(matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#owner')return;
     r.classList.add('pre');
-    window._introFail=setTimeout(function(){r.classList.remove('pre');var i=document.getElementById('intro');if(i)i.remove()},7000);
+    window._introFail=setTimeout(function(){r.classList.remove('pre');var i=document.getElementById('intro');if(i)i.remove()},35000);
   }catch(e){}
 })();
 </script>
@@ -3084,7 +3084,7 @@ setInterval(pull,30000);
 (function(){
   const root=document.documentElement,intro=document.getElementById('intro');
   if(!root.classList.contains('pre')||!intro)return;
-  const t0=performance.now(),MIN=1500,MAX=3600;
+  const t0=performance.now(),MIN=1500,MAX=30000;
   const heroReady=new Promise(r=>{
     const i=document.querySelector('#heroBg img');
     if(!i||i.complete)return r();
