@@ -1262,7 +1262,7 @@ function draw(){
   $('#bCm').style.display=c.comm.show?'':'none';
 
   const cs=$('#cat'),cur=cs.value;
-  const cats=[...new Set(D.products.filter(p=>p.active).map(p=>p.category))];
+  const cats=catList(D.products.filter(p=>p.active));
   cs.innerHTML='<option value="">Semua kategori</option>'+cats.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
   cs.value=cur;
   setupGlassSelect('catSelect','cat',[{value:'',label:'Semua kategori'},...cats.map(x=>({value:x,label:x}))]);
@@ -1904,7 +1904,7 @@ function panel(t){
     };
   }
   if(t==='prod'){
-    V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button>${popAdmin()}<p class="tg mu">Pilih nomor posisi untuk menukar letak produk. Nomor 1 tampil paling awal.</p><div class="sc"><table><tr><th>Posisi<th>Produk<th>Harga<th>Stok<th>Status<th>${D.products.slice().reverse().map((x,i)=>`<tr><td><button type="button" class="select-trigger os-trigger" style="min-width:74px;width:auto" data-os="" data-pos="${i}" aria-haspopup="listbox" aria-label="Posisi produk">${i+1}<span class="os-chev">⌄</span></button><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td><button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`).join('')}</table></div></div>`);
+    V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button>${catAdmin()}${popAdmin()}<p class="tg mu">Pilih nomor posisi untuk menukar letak produk. Nomor 1 tampil paling awal.</p><div class="sc"><table><tr><th>Posisi<th>Produk<th>Harga<th>Stok<th>Status<th>${D.products.slice().reverse().map((x,i)=>`<tr><td><button type="button" class="select-trigger os-trigger" style="min-width:74px;width:auto" data-os="" data-pos="${i}" aria-haspopup="listbox" aria-label="Posisi produk">${i+1}<span class="os-chev">⌄</span></button><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td><button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`).join('')}</table></div></div>`);
     $('#np').onclick=()=>pform();
 
     $('#pv2').onclick=e=>{
@@ -2064,6 +2064,24 @@ function bnform(b){
     save();m.remove();syncModalLock();draw();panel('ban');toast('Banner tersimpan');
   };
 }
+
+// urutan kategori (diatur owner)
+function catList(src){
+  const all=[...new Set((src||D.products).slice().reverse().map(p=>p.category))],o=D.cfg.catOrder||[];
+  const at=c=>{const i=o.indexOf(c);return i<0?o.length+all.indexOf(c):i};
+  return all.slice().sort((a,b)=>at(a)-at(b));
+}
+function catAdmin(){
+  const L=catList();
+  return '<h3>Tata letak kategori</h3><p class="tg mu">Tekan ↑ atau ↓ untuk menggeser. Nomor 1 tampil paling depan.</p>'+L.map((c,i)=>`<div class="row" style="align-items:center;flex-wrap:nowrap;margin-bottom:8px"><b style="flex:1">${i+1}. ${esc(c)}</b><button type="button" class="o" data-cmv="-1" data-ci-n="${i}" aria-label="Naikkan ${esc(c)}"${i?'':' disabled'}>↑</button><button type="button" class="o" data-cmv="1" data-ci-n="${i}" aria-label="Turunkan ${esc(c)}"${i<L.length-1?'':' disabled'}>↓</button></div>`).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cmv]');if(!b||!sessionStorage.reyyOwn)return;
+  const L=catList(),i=+b.dataset.ciN,j=i+Number(b.dataset.cmv);
+  if(j<0||j>=L.length)return;
+  [L[i],L[j]]=[L[j],L[i]];
+  D.cfg.catOrder=L;save();draw();panel('prod');
+});
 
 // ikon kategori
 const CI={
