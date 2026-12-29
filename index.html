@@ -2195,7 +2195,8 @@ function bnform(b){
 // urutan kategori (diatur owner)
 function catList(src){
   const all=[...new Set((src||D.products).slice().reverse().map(p=>p.category))],o=D.cfg.catOrder||[];
-  const at=c=>{const i=o.indexOf(c);return i<0?o.length+all.indexOf(c):i};
+  const last=new Set((src||D.products).filter(isSpecial).map(p=>p.category));
+  const at=c=>{const i=o.indexOf(c),n=i<0?o.length+all.indexOf(c):i;return last.has(c)?1e6+n:n};
   return all.slice().sort((a,b)=>at(a)-at(b));
 }
 function catAdmin(){
