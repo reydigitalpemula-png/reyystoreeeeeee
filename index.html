@@ -1384,10 +1384,12 @@ function buyDlg(id){
     ${packsOf(p).length?'<div id="pkBox"></div>':''}
     ${svcOf(p).length?'<div id="svBox"></div>':''}
     <label ${svcOf(p).length?'hidden':''}>Jumlah <input id="qty" type="number" min="1" max="${Math.min(99,p.stock)}" value="1" style="width:80px"></label>
+    <div id="buyFoot" ${svcOf(p).length?'hidden':''}>
     <input id="by" class="w" placeholder="Nama kamu (untuk poin & catatan)" value="${esc(savedName)}" style="margin:10px 0">
     <div class="feature-row"><input id="promoInput" placeholder="Kode promo (opsional)" style="flex:1"><button type="button" class="o" id="applyPromo">Pakai kode</button></div>
     <p id="promoMsg" class="tg mu">Masukkan kode promo jika tersedia.</p>
     <div class="row"><button data-ch="whatsapp" data-id="${p.id}">WhatsApp</button><button data-ch="telegram" data-id="${p.id}">Telegram</button></div>
+    </div>
   `);
   buySvc=null;
   const updTotal=()=>{
@@ -1404,7 +1406,7 @@ function buyDlg(id){
     const apps=[...new Set(S.map(x=>x.app))];let app='Semua',find='';
     const box=$('#svBox');$('#buyPrice').textContent='Pilih layanan';
     const list=()=>{$('#svList').innerHTML=S.map((x,i)=>(app!=='Semua'&&x.app!==app)||!(x.app+' '+x.name).toLowerCase().includes(find)?'':`<button type="button" class="o" data-sv="${i}"><span><small>${esc(x.app)}</small><b>${esc(x.name)}</b><small>Min ${x.min} · Max ${x.max}</small></span><span><b>${rp(x.price)}</b><small>per 1.000</small></span></button>`).join('')||'<p class="mu">Layanan tidak ditemukan.</p>'};
-    const home=()=>{buySvc=null;$('#buyPrice').textContent='Pilih layanan';
+    const home=()=>{buySvc=null;$('#buyFoot').hidden=true;$('#buyPrice').textContent='Pilih layanan';
       box.innerHTML=`<input id="svFind" type="search" class="w" placeholder="Cari layanan" style="margin-bottom:8px"><div class="pktabs">${['Semua',...apps].map((x,i)=>`<button type="button" class="o" data-ap="${i}" aria-pressed="${x===app}">${esc(x)}</button>`).join('')}</div><div id="svList" class="svlist"></div>`;
       find='';list();$('#svFind').oninput=e=>{find=e.target.value.trim().toLowerCase();list()}};
     const calc=()=>{const n=Number($('#svQty').value),ok=Number.isInteger(n)&&n>=buySvc.min&&n<=buySvc.max;$('#buyPrice').textContent=ok?'Total '+rp(svcTotal(buySvc,n)):`Jumlah ${buySvc.min} sampai ${buySvc.max}`};
@@ -1412,7 +1414,7 @@ function buyDlg(id){
       const b=e.target.closest('[data-ap],[data-sv],[data-q],[data-back]');if(!b)return;
       const d=b.dataset;
       if(d.ap!==undefined){app=['Semua',...apps][d.ap];box.querySelectorAll('[data-ap]').forEach(t=>t.setAttribute('aria-pressed',t===b));list()}
-      else if(d.sv!==undefined){buySvc=S[d.sv];
+      else if(d.sv!==undefined){buySvc=S[d.sv];$('#buyFoot').hidden=false;
         box.innerHTML=`<button type="button" class="o" data-back="1">← Kembali</button><p><b>${esc(buySvc.name)}</b><br><span class="tg mu">${esc(buySvc.app)} · ${rp(buySvc.price)} per 1.000</span></p><p>${/roblox/i.test(buySvc.app)?'Username Roblox (jangan kirim password)':'Target (link atau username, jangan kirim password)'}</p><input id="buyInfo" class="w" maxlength="300" placeholder="${/roblox/i.test(buySvc.app)?'Username Roblox':'Masukkan link profil atau postingan'}"><p>Jumlah</p><input id="svQty" type="number" class="w" min="${buySvc.min}" max="${buySvc.max}" value="${buySvc.min}"><div class="pktabs" style="margin-top:8px">${[['Min',buySvc.min],['100',100],['500',500],['1K',1000],['Max',buySvc.max]].filter(q=>q[1]>=buySvc.min&&q[1]<=buySvc.max).map(q=>`<button type="button" class="o" data-q="${q[1]}">${q[0]}</button>`).join('')}</div>`;
         $('#svQty').oninput=calc;calc()}
       else if(d.q){$('#svQty').value=d.q;calc()}
@@ -2031,11 +2033,11 @@ function panel(t){
   if(t==='tu')topupAdmin(V);
   if(t==='kb')kebsosAdmin(V);
   if(t==='prod'){
-    V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button>${catAdmin()}${popAdmin()}<p class="tg mu">Pilih nomor posisi untuk menukar letak produk. Nomor 1 tampil paling awal.</p><div class="sc"><table><tr><th>Posisi<th>Produk<th>Harga<th>Stok<th>Status<th>${plainList().map((x,i)=>`<tr><td><button type="button" class="select-trigger os-trigger" style="min-width:74px;width:auto" data-os="" data-pos="${i}" aria-haspopup="listbox" aria-label="Posisi produk">${i+1}<span class="os-chev">⌄</span></button><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td><button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`).join('')}</table></div></div>`);
+    V(`<div class="glass" style="padding:14px;margin-top:14px"><button id="np">Tambah produk</button>${catAdmin()}${popAdmin()}<p class="tg mu">Pilih nomor posisi untuk menukar letak produk. Nomor 1 tampil paling awal.</p><div class="sc"><table><tr><th>Posisi<th>Produk<th>Harga<th>Stok<th>Status<th>${layoutList().map((x,i)=>`<tr><td><button type="button" class="select-trigger os-trigger" style="min-width:74px;width:auto" data-os="" data-pos="${i}" aria-haspopup="listbox" aria-label="Posisi produk">${i+1}<span class="os-chev">⌄</span></button><td>${esc(x.name)}<br><span class="tg">${esc(x.category)}</span><td>${rp(x.price)}<td>${x.stock}<td>${x.active?'Tersedia':'Disembunyikan'}<td>${isSpecial(x)?'<span class="tg mu">Edit di tab Top Up/Kebsos</span>':`<button data-e="${x.id}">Edit</button> <button class="d" data-d="${x.id}">Hapus</button>`}`).join('')}</table></div></div>`);
     $('#np').onclick=()=>pform();
 
     $('#pv2').onclick=e=>{
-      const pb=e.target.closest('[data-pos]');if(pb)return openPosMenu(pb,plainList().length,(a,b)=>{const L=D.products,R=plainList(),i=L.indexOf(R[a]),j=L.indexOf(R[b]);[L[i],L[j]]=[L[j],L[i]];save();draw();panel('prod');toast('Urutan produk disimpan')});
+      const pb=e.target.closest('[data-pos]');if(pb)return openPosMenu(pb,layoutList().length,(a,b)=>{const L=D.products,R=layoutList(),i=L.indexOf(R[a]),j=L.indexOf(R[b]);[L[i],L[j]]=[L[j],L[i]];save();draw();panel('prod');toast('Urutan produk disimpan')});
       const done=L=>{D.cfg.popManual=L;save();draw();panel('prod');toast('Populer disimpan')};
       const pp=e.target.closest('[data-ppos]');if(pp)return openPosMenu(pp,popPlain().length,(a,b)=>{const L=popList(),V=popPlain(),i=L.indexOf(V[a]),j=L.indexOf(V[b]);[L[i],L[j]]=[L[j],L[i]];done(L)});
       if(e.target.dataset.prm!==undefined){const L=popList();L.splice(L.indexOf(popPlain()[Number(e.target.dataset.prm)]),1);return done(L)}
@@ -2284,6 +2286,7 @@ function pform(p){
 
 const isSpecial=p=>['topup','sosmed'].includes(catKind(p));
 const plainList=()=>D.products.slice().reverse().filter(x=>!isSpecial(x));
+const layoutList=()=>D.products.slice().reverse();
 const APPS=['WhatsApp','TikTok','Instagram','YouTube','Roblox'];
 const clean=v=>v.replace(/[|\n]/g,' ').trim();
 function rowHtml(kb,r=[]){
