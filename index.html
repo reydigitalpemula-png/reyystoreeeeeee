@@ -916,7 +916,7 @@ html[data-theme=light] #intro::before{content:"";position:absolute;inset:-15%;z-
   var set=function(p){$('iBar').style.width=p+'%';$('iMas').style.left=p+'%';
     $('iSt').textContent=(p<70?'Menyiapkan produk… ':p<100?'Hampir sampai… ':'Sampai! ')+Math.floor(p)+'%';
     items.forEach(function(e){if(p>=parseFloat(e.style.left)-5)e.classList.add('got')})};
-  var pt=setInterval(function(){set(Math.min(99,(Date.now()-t0)/400))},200);
+  var pt=setInterval(function(){set(Math.min(99,(Date.now()-t0)/40))},200);
   $('iMas').onclick=function(){var m=this;if(m.classList.contains('jp'))return;m.classList.add('jp');$('iCo').textContent=++coin;setTimeout(function(){m.classList.remove('jp')},500)};
   window._introDone=function(){clearInterval(pt);clearInterval(tt);set(100)};
 })();
@@ -2827,7 +2827,7 @@ setInterval(pull,30000);
 (function(){
   const root=document.documentElement,intro=document.getElementById('intro');
   if(!root.classList.contains('pre')||!intro)return;
-  const t0=performance.now(),MIN=35000,MAX=40000;
+  const t0=performance.now(),MIN=4000,MAX=40000;
   const heroReady=new Promise(r=>{
     const i=document.querySelector('#heroBg img');
     if(!i||i.complete)return r();
