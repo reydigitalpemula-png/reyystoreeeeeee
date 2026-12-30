@@ -916,9 +916,11 @@ html[data-theme=light] #intro::before{content:"";position:absolute;inset:-15%;z-
   var set=function(p){$('iBar').style.width=p+'%';$('iMas').style.left=p+'%';
     $('iSt').textContent=(p<70?'Menyiapkan produk… ':p<100?'Hampir sampai… ':'Sampai! ')+Math.floor(p)+'%';
     items.forEach(function(e){if(p>=parseFloat(e.style.left)-5)e.classList.add('got')})};
-  var pt=setInterval(function(){set(Math.min(99,(Date.now()-t0)/40))},200);
+  var pt=setInterval(function(){set(Math.min(99,(Date.now()-t0)/400))},200);
   $('iMas').onclick=function(){var m=this;if(m.classList.contains('jp'))return;m.classList.add('jp');$('iCo').textContent=++coin;setTimeout(function(){m.classList.remove('jp')},500)};
-  window._introDone=function(){clearInterval(pt);clearInterval(tt);set(100)};
+  window._introDone=function(cb){clearInterval(pt);clearInterval(tt);
+    var from=Math.min(99,(Date.now()-t0)/400),s=Date.now();
+    var f=setInterval(function(){var k=Math.min(1,(Date.now()-s)/1500);set(from+(100-from)*k);if(k===1){clearInterval(f);setTimeout(cb,300)}},50)};
 })();
 </script>
 <main class="wrap">
@@ -2836,8 +2838,8 @@ setInterval(pull,30000);
   let done=false;
   const reveal=()=>{
     if(done)return;done=true;
-    window._introDone&&window._introDone();
     clearTimeout(window._introFail);
+    const end=()=>{
     window.scrollTo(0,0);
     intro.classList.add('out');
     root.classList.remove('pre');
@@ -2845,6 +2847,8 @@ setInterval(pull,30000);
     fitHero();
     setTimeout(()=>intro.remove(),1100);
     setTimeout(()=>root.classList.remove('go'),3800);
+    };
+    if(window._introDone)window._introDone(end);else end();
   };
   Promise.race([Promise.all([firstPull,heroReady]),new Promise(r=>setTimeout(r,MAX))])
     .catch(()=>{})
