@@ -2823,7 +2823,11 @@ addEventListener('keydown',e=>{
 addEventListener('hashchange',gate);
 draw();
 gate();
-const firstPull=pull();
+/* selama loading: ulangi tiap 2 detik sampai data server masuk */
+const firstPull=(async()=>{
+  const end=Date.now()+40000;
+  do{await pull();if(window._pullSig||!SYNC_URL)return;await new Promise(r=>setTimeout(r,2000))}while(Date.now()<end);
+})();
 setInterval(pull,30000);
 
 (function(){
