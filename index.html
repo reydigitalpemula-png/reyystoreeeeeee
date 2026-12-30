@@ -1180,8 +1180,8 @@ async function pull(){
     D.products=x.products;
     const mergeById=(srv,loc)=>{const ids=new Set(srv.map(o=>o&&o.id));return[...srv,...(loc||[]).filter(o=>o&&!ids.has(o.id))]};
     D.reviews=sessionStorage.reyyOwn?mergeById(D.reviews,x.reviews||[]):(x.reviews||[]);
-    if(x.memberPoints&&typeof x.memberPoints==='object')D.memberPoints=x.memberPoints;
-    if(Array.isArray(x.pointHistory))D.pointHistory=x.pointHistory;
+    D.memberPoints=x.memberPoints&&typeof x.memberPoints==='object'?x.memberPoints:{};
+    D.pointHistory=Array.isArray(x.pointHistory)?x.pointHistory:[];
     D.cfg={...DEF,...x.cfg};
     D.cfg.comm={...DEF.comm,...(x.cfg.comm||{})};
     ['music','payments','banners','info','promos','notices'].forEach(k=>D.cfg[k]=Array.isArray(D.cfg[k])?D.cfg[k]:(DEF[k]||[]));
@@ -2059,13 +2059,18 @@ const bonusOf=n=>Number(D.cfg.bonus?.[bonusKey(n)])||0;
 function ownerBoard(){
   const box=$('#olb');if(!box)return;
   const rows=Object.entries(D.memberPoints||{}).sort((a,b)=>b[1]-a[1]);
-  box.innerHTML=rows.map(([n,p],i)=>`<div class="notice-item row"><span class="g">${esc(n)} · <b>${Number(p)||0} poin</b></span><button data-i="${i}" data-a="add">Tambah</button><button class="o" data-i="${i}" data-a="sub">Kurangi</button><button class="d" data-i="${i}" data-a="del">Hapus</button></div>`).join('')||'<p class="mu">Belum ada member. Member muncul setelah pesanan bernama ditandai Selesai.</p>';
+  box.innerHTML=rows.map(([n,p],i)=>`<div class="notice-item row"><span class="g">${esc(n)} · <b>${Number(p)||0} poin</b></span><button data-i="${i}" data-a="add">Tambah</button><button class="o" data-i="${i}" data-a="sub">Kurangi</button><button class="d" data-i="${i}" data-a="clr">Hapus poin</button><button class="d" data-i="${i}" data-a="del">Hapus member</button></div>`).join('')||'<p class="mu">Belum ada member. Member muncul setelah pesanan bernama ditandai Selesai.</p>';
   box.onclick=async e=>{
     const a=e.target.dataset.a;if(!a)return;
     const name=rows[e.target.dataset.i][0],k=bonusKey(name);
     if(a==='del'){
       if(!await glassConfirm('Hapus member '+name+'?'))return;
       delete D.memberPoints[name];
+      D.pointHistory=(D.pointHistory||[]).filter(h=>String(h.name||'').trim().toLowerCase()!==name.trim().toLowerCase());
+    }else if(a==='clr'){
+      if(!await glassConfirm('Hapus semua poin '+name+'? Namanya tetap ada.'))return;
+      D.memberPoints[name]=0;
+      D.pointHistory=(D.pointHistory||[]).filter(h=>String(h.name||'').trim().toLowerCase()!==name.trim().toLowerCase());
     }else{
       const v=parseInt($('#ptAmt').value,10);
       if(!(v>0))return toast('Isi jumlah poin dulu',1);
@@ -2091,8 +2096,10 @@ function setOrderStatus(id,s){
   else if(x.pointsAwarded){
     const n=x.pointsName||normName(x.buyer),v=x.points||Math.max(1,Math.floor((x.total??x.price*x.qty)/10000));
     D.cfg.spent={...D.cfg.spent,[bonusKey(n)]:spentOf(n)+v};
-    D.memberPoints[n]=Math.max(0,(Number(D.memberPoints[n])||0)-v);
-    addPointHistory({name:n,type:'redeemed',points:-v,detail:'Pesanan dibatalkan/diubah',orderId:x.id});
+    if(n in D.memberPoints){
+      D.memberPoints[n]=Math.max(0,(Number(D.memberPoints[n])||0)-v);
+      addPointHistory({name:n,type:'redeemed',points:-v,detail:'Pesanan dibatalkan/diubah',orderId:x.id});
+    }
     x.pointsAwarded=false;
   }
   save();draw();
@@ -2823,11 +2830,7 @@ addEventListener('keydown',e=>{
 addEventListener('hashchange',gate);
 draw();
 gate();
-/* selama loading: ulangi tiap 2 detik sampai data server masuk */
-const firstPull=(async()=>{
-  const end=Date.now()+40000;
-  do{await pull();if(window._pullSig||!SYNC_URL)return;await new Promise(r=>setTimeout(r,2000))}while(Date.now()<end);
-})();
+const firstPull=pull();
 setInterval(pull,30000);
 
 (function(){
