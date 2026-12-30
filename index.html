@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reyy Store | Digital Store</title>
-<meta name="claude:search" content="Reyy Store is an Indonesian-language digital product storefront. Visitors browse products by category and price, use wishlist, order tracking and member points, and play music in a small built-in player. Dark storefront layout with a maintenance banner.">
+<meta name="claude:search" content="Reyy Store is an Indonesian-language digital product storefront. Visitors browse products by category and price, use wishlist, order tracking, and play music in a small built-in player. Dark storefront layout with a maintenance banner.">
 <script>try{var _t=localStorage.getItem('reyyTheme');if(_t==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <script>
 (function(){
@@ -868,7 +868,6 @@ html[data-theme=light] #intro::before{content:"";position:absolute;inset:-15%;z-
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8 3.8C20 15.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-3-1.5-5-3-7-.3 1.8-1.3 3-2.5 3.5C13.5 8 12 5 10 3c0 4-5 6-5 12 0 4.2 3 7 7 7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -958,7 +957,6 @@ html[data-theme=light] #intro::before{content:"";position:absolute;inset:-15%;z-
       <button class="feature-tile" type="button" id="openWishlist"><b><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Wishlist</b><small>Simpan produk favorit</small></button>
       <button class="feature-tile" type="button" id="openTrack"><b><svg class="ic" aria-hidden="true"><use href="#i-pkg"/></svg>Lacak pesanan</b><small>Cek status transaksi</small></button>
       <button class="feature-tile" type="button" id="openNotices"><b><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>Notifikasi</b><small>Promo & info toko</small></button>
-      <button class="feature-tile" type="button" id="openPoints"><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Poin member</b><small>Cek poin & level</small></button>
       <button class="feature-tile" type="button" id="openMine"><b><svg class="ic" aria-hidden="true"><use href="#i-pkg"/></svg>Pesanan saya</b><small>Riwayat di HP ini</small></button>
       <button class="feature-tile" type="button" id="openWarranty"><b><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Garansi & refund</b><small>Baca sebelum beli</small></button>
     </div>
@@ -1128,8 +1126,6 @@ D.cfg.promos=Array.isArray(D.cfg.promos)?D.cfg.promos:[];
 D.cfg.notices=Array.isArray(D.cfg.notices)?D.cfg.notices:[];
 D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};
 D.reviews=Array.isArray(D.reviews)?D.reviews:[];
-D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
-D.pointHistory=Array.isArray(D.pointHistory)?D.pointHistory:[];
 
 const norm=()=>D.products.forEach(p=>{
   p.stock=Math.max(0,Number(p.stock)||0);
@@ -1159,7 +1155,7 @@ function push(){
   clearTimeout(pushT);
   pushT=setTimeout(()=>fetch(SYNC_URL.replace(/\/$/,'')+'/store.json?auth='+encodeURIComponent(k),{
     method:'PUT',
-    body:JSON.stringify({products:D.products,cfg:D.cfg,reviews:(D.reviews||[]).filter(x=>x.approved).map(({uid,...x})=>x),memberPoints:D.memberPoints||{},pointHistory:D.pointHistory||[]})
+    body:JSON.stringify({products:D.products,cfg:D.cfg,reviews:(D.reviews||[]).filter(x=>x.approved).map(({uid,...x})=>x)})
   }).then(r=>{
     if(!r.ok)throw r.status;
     window._unsynced=false;
@@ -1174,21 +1170,17 @@ async function pull(){
     const x=await r.json();
     if(x===null)window._pullSig='kosong';
     if(!x||!Array.isArray(x.products)||!x.cfg)return;
-    const sig=JSON.stringify([x.products,x.cfg,x.orders,x.reviews,x.memberPoints,x.pointHistory]);
+    const sig=JSON.stringify([x.products,x.cfg,x.orders,x.reviews]);
     if(sig===window._pullSig)return;
     window._pullSig=sig;
     D.products=x.products;
     const mergeById=(srv,loc)=>{const ids=new Set(srv.map(o=>o&&o.id));return[...srv,...(loc||[]).filter(o=>o&&!ids.has(o.id))]};
     D.reviews=sessionStorage.reyyOwn?mergeById(D.reviews,x.reviews||[]):(x.reviews||[]);
-    D.memberPoints=x.memberPoints&&typeof x.memberPoints==='object'?x.memberPoints:{};
-    D.pointHistory=Array.isArray(x.pointHistory)?x.pointHistory:[];
     D.cfg={...DEF,...x.cfg};
     D.cfg.comm={...DEF.comm,...(x.cfg.comm||{})};
     ['music','payments','banners','info','promos','notices'].forEach(k=>D.cfg[k]=Array.isArray(D.cfg[k])?D.cfg[k]:(DEF[k]||[]));
     D.cfg.flashSale={...DEF.flashSale,...(x.cfg.flashSale||{})};
     D.reviews=Array.isArray(D.reviews)?D.reviews:[];
-    D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
-    D.pointHistory=Array.isArray(D.pointHistory)?D.pointHistory:[];
     norm();
     try{localStorage.setItem('reyy',JSON.stringify(D))}catch{}
     draw();
@@ -1568,7 +1560,7 @@ function buyDlg(id){
     ${svcOf(p).length?'<div id="svBox"></div>':''}
     <label ${svcOf(p).length?'hidden':''}>Jumlah <input id="qty" type="number" min="1" max="${Math.min(99,p.stock)}" value="1" style="width:80px"></label>
     <div id="buyFoot" ${svcOf(p).length?'hidden':''}>
-    <input id="by" class="w" placeholder="Nama kamu (untuk poin & catatan)" value="${esc(savedName)}" style="margin:10px 0">
+    <input id="by" class="w" placeholder="Nama kamu (untuk catatan)" value="${esc(savedName)}" style="margin:10px 0">
     <div class="feature-row"><input id="promoInput" placeholder="Kode promo (opsional)" style="flex:1"><button type="button" class="o" id="applyPromo">Pakai kode</button></div>
     <p id="promoMsg" class="tg mu">Masukkan kode promo jika tersedia.</p>
     <div class="row"><button data-ch="whatsapp" data-id="${p.id}">WhatsApp</button><button data-ch="telegram" data-id="${p.id}">Telegram</button></div>
@@ -2049,38 +2041,13 @@ function bar(){
   const pn=pendingN();
   return `<header class="glass row" style="padding:12px 18px;justify-content:space-between">
     <div class="logo">${esc(D.cfg.store)} · Owner</div>
-    <div class="row">${[['home','Ringkasan'],['orders','Pesanan'+(pn?'<span class="pcnt">'+pn+'</span>':'')],['prod','Produk'],['tu','Top Up'],['kb','Kebsos'],['ban','Banner'],['set','Pengaturan'],['poin','Poin Member'],['promo','Promo & Flash Sale'],['reviews','Ulasan'],['notice','Kelola Notifikasi'],['bak','Backup']].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('')}<button class="d" id="lo">Keluar</button></div>
+    <div class="row">${[['home','Ringkasan'],['orders','Pesanan'+(pn?'<span class="pcnt">'+pn+'</span>':'')],['prod','Produk'],['tu','Top Up'],['kb','Kebsos'],['ban','Banner'],['set','Pengaturan'],['promo','Promo & Flash Sale'],['reviews','Ulasan'],['notice','Kelola Notifikasi'],['bak','Backup']].map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('')}<button class="d" id="lo">Keluar</button></div>
   </header><div id="pv2"></div>`;
 }
 
 const SC={'Pending':'#9aa7bd','Menunggu pembayaran':'#fbbf24','Sudah dibayar':'#60a5fa','Diproses':'#a78bfa','Selesai':'#34d399','Dibatalkan':'#ff8fa3'};
 const bonusKey=n=>String(n||'').trim().toLowerCase().replace(/[.#$\/\[\]]/g,'_');
 const bonusOf=n=>Number(D.cfg.bonus?.[bonusKey(n)])||0;
-function ownerBoard(){
-  const box=$('#olb');if(!box)return;
-  const rows=Object.entries(D.memberPoints||{}).sort((a,b)=>b[1]-a[1]);
-  box.innerHTML=rows.map(([n,p],i)=>`<div class="notice-item row"><span class="g">${esc(n)} · <b>${Number(p)||0} poin</b></span><button data-i="${i}" data-a="add">Tambah</button><button class="o" data-i="${i}" data-a="sub">Kurangi</button><button class="d" data-i="${i}" data-a="clr">Hapus poin</button><button class="d" data-i="${i}" data-a="del">Hapus member</button></div>`).join('')||'<p class="mu">Belum ada member. Member muncul setelah pesanan bernama ditandai Selesai.</p>';
-  box.onclick=async e=>{
-    const a=e.target.dataset.a;if(!a)return;
-    const name=rows[e.target.dataset.i][0],k=bonusKey(name);
-    if(a==='del'){
-      if(!await glassConfirm('Hapus member '+name+'?'))return;
-      delete D.memberPoints[name];
-      D.pointHistory=(D.pointHistory||[]).filter(h=>String(h.name||'').trim().toLowerCase()!==name.trim().toLowerCase());
-    }else if(a==='clr'){
-      if(!await glassConfirm('Hapus semua poin '+name+'? Namanya tetap ada.'))return;
-      D.memberPoints[name]=0;
-      D.pointHistory=(D.pointHistory||[]).filter(h=>String(h.name||'').trim().toLowerCase()!==name.trim().toLowerCase());
-    }else{
-      const v=parseInt($('#ptAmt').value,10);
-      if(!(v>0))return toast('Isi jumlah poin dulu',1);
-      const d=a==='add'?v:-Math.min(v,Number(D.memberPoints[name])||0);
-      D.memberPoints[name]=(Number(D.memberPoints[name])||0)+d;
-      addPointHistory({name,type:d>0?'earned':'redeemed',points:d,detail:d>0?'Tambahan dari Owner':'Pengurangan oleh Owner'});
-    }
-    save();ownerBoard();toast('Poin member diperbarui');
-  };
-}
 function setOrderStatus(id,s){
   const x=D.orders.find(y=>y.id===id);if(!x)return false;
   const p=D.products.find(y=>y.id===x.pid),needsStock=['Sudah dibayar','Diproses','Selesai'].includes(s);
@@ -2092,16 +2059,7 @@ function setOrderStatus(id,s){
   x.status=s;
   ownerWrite('track/'+x.id,'PUT',{name:x.name,total:x.total??x.price*x.qty,t:x.t,status:s});
   if(x.uid)ownerWrite('orders/'+x.uid+'/'+x.id,'PATCH',{status:s});
-  if(s==='Selesai')addMemberPoints(x);
-  else if(x.pointsAwarded){
-    const n=x.pointsName||normName(x.buyer),v=x.points||Math.max(1,Math.floor((x.total??x.price*x.qty)/10000));
-    D.cfg.spent={...D.cfg.spent,[bonusKey(n)]:spentOf(n)+v};
-    if(n in D.memberPoints){
-      D.memberPoints[n]=Math.max(0,(Number(D.memberPoints[n])||0)-v);
-      addPointHistory({name:n,type:'redeemed',points:-v,detail:'Pesanan dibatalkan/diubah',orderId:x.id});
-    }
-    x.pointsAwarded=false;
-  }
+
   save();draw();
   return true;
 }
@@ -2180,23 +2138,6 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.os-menu,[data
 addEventListener('keydown',e=>{if(e.key==='Escape')closeOsMenu()});
 addEventListener('resize',closeOsMenu);
 document.addEventListener('scroll',e=>{if(e.target&&e.target.closest&&e.target.closest('.os-menu'))return;closeOsMenu()},true);
-function addPointHistory(entry){
-  D.pointHistory=Array.isArray(D.pointHistory)?D.pointHistory:[];
-  const item={id:'PH-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),t:Date.now(),...entry};
-  D.pointHistory.push(item);
-  if(D.pointHistory.length>2000)D.pointHistory=D.pointHistory.slice(-2000);
-  return item;
-}
-function addMemberPoints(order){
-  let buyer=normName(order.buyer);
-  buyer=Object.keys(D.memberPoints).find(k=>k.toLowerCase()===buyer.toLowerCase())||buyer;
-  if(!buyer||order.pointsAwarded)return;
-  const pts=Math.max(1,Math.floor((order.total??order.price*order.qty)/(Math.max(1000,Number(D.cfg.pointRate)||10000))));
-  D.memberPoints[buyer]=(Number(D.memberPoints[buyer])||0)+pts;
-  addPointHistory({name:buyer,type:'earned',points:pts,detail:'Bonus pesanan selesai',orderId:order.id});
-  D.cfg.bonus={...D.cfg.bonus,[bonusKey(buyer)]:bonusOf(buyer)+pts};
-  order.pointsAwarded=true;order.points=pts;order.pointsName=buyer;
-}
 
 function panel(t){
   window._tab=t;
@@ -2240,11 +2181,6 @@ function panel(t){
   }
   if(t==='ban')bform(V);
   if(t==='set')sform(V);
-  if(t==='poin'){
-    V(`<div class="glass feature-panel"><h3>Poin member</h3><p class="mu tg">Belanja per 1 poin (Rp)</p><div class="row"><input id="ptRate" class="g" type="number" min="1000" step="1000" value="${Math.max(1000,Number(D.cfg.pointRate)||10000)}"><button id="ptSave">Simpan</button></div><p class="mu tg">Jumlah untuk tombol Tambah/Kurangi</p><input id="ptAmt" class="w" type="number" min="1" placeholder="Contoh: 10"><div id="olb"></div></div>`);
-    $('#ptSave').onclick=()=>{D.cfg.pointRate=Math.max(1000,parseInt($('#ptRate').value,10)||10000);save();toast('Aturan poin disimpan')};
-    ownerBoard();
-  }
   if(t==='promo'){
     const ps=D.cfg.promos||[],f=D.cfg.flashSale||{};
     V(`<div class="glass feature-panel"><h3><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Flash Sale</h3><label><input type="checkbox" id="fsActive" ${f.active?'checked':''}> Aktifkan Flash Sale</label><p><input id="fsPercent" type="number" min="1" max="90" class="w" value="${Number(f.percent)||10}" placeholder="Diskon persen"></p><p><input id="fsEnd" type="date" class="w" value="${esc(f.end||'')}"></p><button id="saveFlash">Simpan Flash Sale</button><hr><h3><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Kode Promo</h3><div class="feature-row"><input id="newPromoCode" placeholder="KODE" style="flex:1"><input id="newPromoPercent" type="number" min="1" max="90" placeholder="Diskon %" style="width:100px"><input id="newPromoEnd" type="date"></div><button id="addPromo" style="margin-top:8px">Tambah kode promo</button>${ps.map((x,i)=>`<div class="notice-item feature-row"><div style="flex:1"><b>${esc(x.code)}</b><div class="tg">Diskon ${Number(x.percent)||0}% · ${x.expires?esc(x.expires):'Tanpa batas'}</div></div><button class="o" data-promo-toggle="${i}">${x.active===false?'Aktifkan':'Nonaktifkan'}</button><button class="d" data-promo-del="${i}">Hapus</button></div>`).join('')||'<p class="mu">Belum ada kode promo.</p>'}</div>`);
@@ -2319,7 +2255,6 @@ function panel(t){
           ['music','payments','banners','info','promos','notices'].forEach(k=>D.cfg[k]=Array.isArray(D.cfg[k])?D.cfg[k]:(DEF[k]||[]));
           D.cfg.flashSale={...DEF.flashSale,...(D.cfg.flashSale||{})};
           D.reviews=Array.isArray(D.reviews)?D.reviews:[];
-          D.memberPoints=D.memberPoints&&typeof D.memberPoints==='object'?D.memberPoints:{};
           norm();
           save();draw();panel('bak');toast('Backup berhasil dipulihkan');
         }catch{toast('File backup tidak valid',1)}
@@ -2734,26 +2669,6 @@ function why(e){
   if(typeof e==='number')return 'Server menolak (HTTP '+e+').';
   return 'Tidak bisa terhubung. Buka lewat Chrome dari alamat web toko, bukan pratinjau file.';
 }
-const LEVELS=[['Bronze',0],['Silver',100],['Gold',500]];
-const pointRate=()=>Math.max(1000,Number(D.cfg.pointRate)||10000);
-function openPoints(){
-  open(`<h3><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Poin member</h3>
-  <p class="mu">Dapat 1 poin tiap belanja ${rp(pointRate())}. Poin masuk setelah pesananmu berstatus Selesai.</p>
-  <div class="row"><input id="ptName" class="g" placeholder="Nama saat memesan" value="${esc(localStorage.getItem('reyyMemberName')||'')}"><button id="ptGo" type="button">Cek poin</button></div>
-  <div id="ptOut"></div>`);
-  const show=()=>{
-    const n=normName($('#ptName').value).toLowerCase(),out=$('#ptOut');
-    if(!n){out.innerHTML='';return}
-    const key=Object.keys(D.memberPoints).find(k=>normName(k).toLowerCase()===n);
-    if(!key){out.innerHTML='<p class="mu">Belum ada poin untuk nama ini. Pakai nama yang sama seperti saat memesan.</p>';return}
-    const p=Number(D.memberPoints[key])||0,lv=[...LEVELS].reverse().find(l=>p>=l[1]),next=LEVELS.find(l=>l[1]>p);
-    const hist=(D.pointHistory||[]).filter(h=>normName(h.name).toLowerCase()===n).sort((a,b)=>b.t-a.t).slice(0,10);
-    out.innerHTML=`<div class="notice-item"><h2>${p.toLocaleString('id-ID')} poin</h2><p>Level <b>${lv[0]}</b></p>${next?`<progress class="w" value="${p}" max="${next[1]}"></progress><small class="mu">${next[1]-p} poin lagi ke ${next[0]}</small>`:'<small class="mu">Level tertinggi</small>'}</div>`+hist.map(h=>`<div class="notice-item">${h.points>0?'+':''}${Number(h.points)||0} poin · ${esc(h.detail)}<br><small class="mu">${new Date(h.t).toLocaleDateString('id-ID')}</small></div>`).join('');
-  };
-  $('#ptGo').onclick=show;
-  $('#ptName').onkeydown=e=>{if(e.key==='Enter')show()};
-  show();
-}
 document.addEventListener('click',e=>{
   const w=e.target.closest('[data-wish]');
   if(w){e.preventDefault();toggleWish(w.dataset.wish);if($('#mA').classList.contains('on')&&$('#mAb').dataset.view==='wishlist')openWishlist();return}
@@ -2787,7 +2702,6 @@ $('#openWishlist').onclick=openWishlist;
 })();
 $('#openTrack').onclick=openTrack;
 $('#openNotices').onclick=openNotices;
-$('#openPoints').onclick=openPoints;
 renderFlash();
 
 let ownerTapCount=0,ownerTapTimer;
